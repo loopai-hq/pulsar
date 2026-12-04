@@ -2,7 +2,7 @@
 <h1 align="center">Pulsar</h1>
 
 <p align="center"><b>The fastest way to run Qwen and Inkling on a Mac.</b><br>
-Qwen4-35B-A3B writes code at 290 tokens a second on a MacBook Pro: over 4× stock MLX, and faster than Splash 1.7.6.<br>
+Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and faster than Splash 1.7.6.<br>
 A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels.</p>
 
 <p align="center">
@@ -12,12 +12,12 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 <img src="https://img.shields.io/badge/API-OpenAI%20%2B%20Anthropic-555" alt="OpenAI and Anthropic APIs">
 </p>
 
-<p align="center"><a href="docs/media/lithos-edit.mp4"><img src="docs/media/lithos-edit.webp" width="720" alt="Pulsar 1.1.9 and lithos-metal 0.1.2 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.2 s, lithos-metal 18.7 s."></a><br>
-<sub>Editing a pasted 210-line file: Pulsar 1.1.9 7.2 s, lithos-metal 0.1.2 18.7 s (first 1,884 tokens, 340 vs 132 tok/s).
-<a href="docs/media/lithos-edit.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
+<p align="center"><a href="docs/media/qwen4-edit.mp4"><img src="docs/media/qwen4-edit.webp" width="720" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same edit of a pasted 210-line Python file, side by side on an M5 Max. Over the first 1,881 tokens of each engine's own answer, Pulsar takes 3.05 s (707 tok/s), MLX-LM 33.1 s (58 tok/s)."></a><br>
+<sub>Qwen4-35B-A3B editing a pasted 210-line file: Pulsar 1.3.0 3.05 s, MLX-LM 0.32.3.dev27 33.1 s (first 1,881 tokens, 707 vs 58 tok/s).
+<a href="docs/media/qwen4-edit.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
 
-- **290 tok/s writing code** with Qwen4-35B-A3B: **4.3× stock MLX** (67 tok/s on the same prompt) and faster than
-  Splash 1.7.6 (1.03× writing code, 1.04× chatting, the same tokens)
+- **698 tok/s editing code** with Qwen4-35B-A3B: **12× MLX-LM** on the same prompt (58 tok/s), **5.4×** writing an
+  app (377 vs 70 tok/s), and faster than Splash 1.7.6 (1.03× writing code, 1.04× chatting, the same tokens)
 - **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
 - **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
@@ -100,10 +100,16 @@ they take 4.2% off each step in chat and 2.5% in code, with the same tokens. Det
 
 ## Videos
 
-Real-time replays of measured token timings: Pulsar 1.1.9 on an M5 Max (40-core GPU), greedy, 2026-11-10. Engines in
-a video ran in the same session.
+Real-time replays of measured token timings on an M5 Max (40-core GPU), greedy. The first row is Pulsar 1.3.0
+(2026-12-05), the rest Pulsar 1.1.9 (November 2026). Engines in a video ran in the same session, one at a time.
 
 <table>
+<tr>
+<td width="50%"><a href="docs/media/qwen4-app.mp4"><img src="docs/media/qwen4-app.webp" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same prompt, a Python CLI todo app. Over the first 876 tokens of each engine's own answer, Pulsar takes 2.35 s (376 tok/s), MLX-LM 12.75 s (69 tok/s)."></a><br>
+<sub>Qwen4-35B-A3B writing a Python app: Pulsar 1.3.0 2.35 s · MLX-LM 0.32.3.dev27 12.75 s (first 876 tokens; 376 vs 69 tok/s)</sub></td>
+<td width="50%"><a href="docs/media/lithos-edit.mp4"><img src="docs/media/lithos-edit.webp" alt="Pulsar 1.1.9 and lithos-metal 0.1.2 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.2 s, lithos-metal 18.7 s."></a><br>
+<sub>Editing a pasted file: Pulsar 1.1.9 7.2 s · lithos-metal 0.1.2 18.7 s (first 1,884 tokens; 340 vs 132 tok/s)</sub></td>
+</tr>
 <tr>
 <td width="50%"><a href="docs/media/code-edit.mp4"><img src="docs/media/code-edit.webp" alt="Pulsar 1.1.9, Splash 1.6.0 and MLX-LM 0.31.3 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.0 s, Splash 11.7 s, MLX-LM 67.2 s."></a><br>
 <sub>Editing a pasted file: Pulsar 7.0 s · Splash 1.6.0 11.7 s · MLX-LM 67.2 s (first 1,884 tokens; 351 vs 194 vs 29 tok/s)</sub></td>

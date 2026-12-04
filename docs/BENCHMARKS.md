@@ -20,6 +20,22 @@ confidence interval, written [low, high], is the range the true average falls in
 
 ## M5 Max (40-core GPU, 128 GB)
 
+### Pulsar 1.3.0 vs MLX-LM, Qwen4-35B-A3B, served
+
+The published Pulsar 1.3.0 package (`pulsar serve`, its defaults, the RadixArk DFlash2 draft) and MLX-LM 0.32.3.dev27
+(git 7b35ab5, mlx 0.32.5, `mlx_lm server`, no draft model, its default; seeded requests take its single-request path,
+the faster of its two for one user), one request at a time on the same M5 Max, 2026-12-05 04:24 to 04:41. Each engine
+alone in memory and alone on the GPU, AC power, High Power mode, greedy, thinking off, 3 runs a prompt, each started
+at thermal nominal. mlx-community/Qwen4-35B-A3B-4bit-text for both. Decode tok/s = (tokens − 1) / (last token − first
+token); each engine writes its own answer.
+
+| Prompt | Pulsar 1.3.0 tok/s (3 runs) | MLX-LM tok/s (3 runs) | Pulsar is (medians) |
+|---|---:|---:|---:|
+| Edit a pasted 210-line Python file | 707.2, 697.6, 682.7 | 57.9, 56.3, 59.9 | **12.0×** |
+| Write a Python CLI todo app | 347.3, 382.2, 376.9 | 59.2, 69.6, 71.5 | **5.4×** |
+
+The README's Qwen4 videos replay one run of each engine.
+
 ### Pulsar 1.3.0 vs Splash 1.7.6, Qwen4-35B-A3B
 
 One process on the same M5 Max, 2026-12-05 03:29 to 03:41, with Pulsar 1.3.0's release settings. The engine's
@@ -38,7 +54,7 @@ interval): chat 0.55 ms [0.53, 0.57], code 0.32 ms [0.30, 0.34]. Measured inside
 while the Mac also ran other work during the chat prompt. An earlier run on a quieter Mac (02:52 to 03:02, with a
 fifth change that 1.3.0 leaves off by default) read 219 → 227 tok/s in chat and 285 → 294 writing code.
 
-Stock MLX-LM 0.32.3 (mlx 0.32.5, `mlx_lm.generate`, greedy, 512 tokens, 2026-12-04) decodes the same code prompt at
+Stock MLX-LM 0.32.3.dev27 (git 7b35ab5, mlx 0.32.5, `mlx_lm.generate`, greedy, 512 tokens, 2026-12-04) decodes the same code prompt at
 65.5 and 68.2 tok/s and the chat prompt at 66.8 and 70.2 tok/s: Pulsar 1.3.0's 290 tok/s writing code is 4.3× its
 average.
 
