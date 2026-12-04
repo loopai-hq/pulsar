@@ -16,12 +16,12 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 <sub>Editing a pasted 210-line file: Pulsar 1.1.9 7.2 s, lithos-metal 0.1.2 18.7 s (first 1,884 tokens, 340 vs 132 tok/s).
 <a href="docs/media/lithos-edit.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
 
-- 🚀 **290 tok/s writing code** with Qwen4-35B-A3B: **4.3× stock MLX** (67 tok/s on the same prompt) and faster than
+- **290 tok/s writing code** with Qwen4-35B-A3B: **4.3× stock MLX** (67 tok/s on the same prompt) and faster than
   Splash 1.7.6 (1.03× writing code, 1.04× chatting, the same tokens)
-- ⚡ **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
-- 🧠 **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
-- ✅ **The model's own answers, just sooner**: the full model checks every guessed token before you see it
-- 🔌 **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
+- **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
+- **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
+- **The model's own answers, just sooner**: the full model checks every guessed token before you see it
+- **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
 ## Quick start
 
