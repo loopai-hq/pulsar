@@ -1,26 +1,26 @@
 ---
 name: pulsar
-description: Install, start, connect and stop Pulsar, the local Qwen3.8-27B, Qwen3.6-35B-A3B and Inkling 2 Mini server for Apple Silicon. Use when the user wants to run Pulsar or point a coding agent (OpenCode, Claude Code, Codex, Hermes) at it.
+description: Install, start, connect and stop Pulsar, the local Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B and Inkling 2 Mini server for Apple Silicon. Use when the user wants to run Pulsar or point a coding agent (OpenCode, Claude Code, Codex, Hermes) at it.
 ---
 
 # Pulsar
 
-Pulsar serves Qwen3.8-27B, Qwen3.6-35B-A3B or Inkling 2 Mini on one Apple silicon Mac, with the OpenAI and Anthropic
-APIs on `http://127.0.0.1:8000`. Commands below run from the `pulsar` folder of the download. If you don't know where
-it is, ask the user.
+Pulsar serves Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B or Inkling 2 Mini on one Apple silicon Mac, with the OpenAI
+and Anthropic APIs on `http://127.0.0.1:8000`. Commands below run from the `pulsar` folder of the download. If you
+don't know where it is, ask the user.
 
 ## 1. Check the Mac
 
 - Apple silicon (M3 or newer), macOS 26.4 or later, Python 3.12 to 3.14.
 - 24 GB Mac: before starting, ask the user to run `sudo sysctl iogpu.wired_limit_mb=20480` themselves (it resets on
-  reboot). Never run sudo for them. Then add `SPLASH_TEXT_ONLY=1` in front of the serve command in step 3.
+  reboot). Never run sudo for them. Then add `--language-only` to the serve command in step 3.
 
 ## 2. Install (once)
 
-Download `pulsar-1.2.2-macos-arm64.tar.gz` from https://github.com/loopai-hq/pulsar/releases/latest, then:
+Download `pulsar-1.3.0-macos-arm64.tar.gz` from https://github.com/loopai-hq/pulsar/releases/latest, then:
 
 ```bash
-tar -xzf pulsar-1.2.2-macos-arm64.tar.gz && cd pulsar
+tar -xzf pulsar-1.3.0-macos-arm64.tar.gz && cd pulsar
 ```
 
 If `./pulsar` says macOS quarantined the download, run the `xattr` command it prints. Each model downloads on its
@@ -31,14 +31,16 @@ first `serve`. Building from source needs Xcode; see the README.
 Run one in its own terminal or as a background process, and leave it running:
 
 ```bash
+./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only     # 32 GB
 ./pulsar serve --model mlx-community/Qwen3.8-27B-4bit                            # 20 GB
 ./pulsar serve --model mlx-community/Qwen3.6-35B-A3B-4bit                        # 21 GB
 ./pulsar serve --model mlx-community/Inkling-2-Mini-4bit                         # 17 GB
 ```
 
-- Inkling 2 Mini: Pulsar also fetches its draft, the 0.6 GB `mtp.safetensors` of `thinkingmachines/Inkling-2-Mini`,
-  by itself, and serves the model's text. It takes guesses straight from the prompt by default
-  (`SPLASH_PROMPT_LOOKUP=0` turns that off).
+- Each model's first `serve` also fetches its draft by itself: `RadixArk/Qwen4-35B-A3B-Dflash2` (0.8 GB) for
+  Qwen4-35B-A3B, Inco AI's DFlash2 drafts for the others.
+- Qwen4-35B-A3B: this 4-bit conversion is text only, so its command needs `--language-only`.
+- Inkling 2 Mini reasons before it answers, even with `"reasoning_effort": "none"`; give it `max_tokens` 2048 or more.
 - The first start prepares Pulsar's GPU kernels for this Mac; later starts are ready in seconds.
 - It's ready when it prints `Ready` and `curl -s http://127.0.0.1:8000/status` shows `"ready": true`.
 - The defaults are the tuned settings. Don't add other `SPLASH_` variables.

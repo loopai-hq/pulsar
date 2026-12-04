@@ -1,7 +1,7 @@
 # Benchmarks
 
-We measured every number here on our own Macs. The tests use Qwen3.8-27B (4-bit), plus runs with Qwen3.6-35B-A3B and
-Inkling 2 Mini.
+We measured every number here on our own Macs. The tests use Qwen3.8-27B (4-bit), plus runs with Qwen4-35B-A3B,
+Qwen3.6-35B-A3B and Inkling 2 Mini.
 
 ## How to read the numbers
 
@@ -19,6 +19,64 @@ long-context prompts, 12 in all. Each test's fine print, such as seeds and build
 confidence interval, written [low, high], is the range the true average falls in, with 95% confidence.
 
 ## M5 Max (40-core GPU, 128 GB)
+
+### Pulsar 1.3.0 vs Splash 1.7.6, Qwen4-35B-A3B
+
+One process on the same M5 Max, 2026-12-05 03:29 to 03:41, with Pulsar 1.3.0's release settings. The engine's
+profiling tool ran each decode step twice, once with Pulsar 1.3.0's four changes on and once with all four off (Splash
+1.7.6's path), taking turns step by step, 288 steps a prompt, with every draft row checked (`--verify-rows all`). Both
+ways wrote the same tokens at every step (288 of 288). mlx-community/Qwen4-35B-A3B-4bit-text with the
+RadixArk/Qwen4-35B-A3B-Dflash2 draft, greedy, a chat prompt and a code prompt.
+
+| Prompt | Splash 1.7.6, ms a step | Pulsar 1.3.0, ms a step | Tokens a step | Splash 1.7.6 tok/s | Pulsar 1.3.0 tok/s | Pulsar is |
+|---|---:|---:|---:|---:|---:|---:|
+| Chat | 15.40 | 14.75 | 3.04 | 197 | 205 | **1.04×** |
+| Code | 12.98 | 12.66 | 3.67 | 283 | 290 | **1.03×** |
+
+Step times are medians; tok/s is all tokens over all step time. GPU time saved a step (mean, 95% confidence
+interval): chat 0.55 ms [0.53, 0.57], code 0.32 ms [0.30, 0.34]. Measured inside the engine, without the server,
+while the Mac also ran other work during the chat prompt. An earlier run on a quieter Mac (02:52 to 03:02, with a
+fifth change that 1.3.0 leaves off by default) read 219 → 227 tok/s in chat and 285 → 294 writing code.
+
+Stock MLX-LM 0.32.3 (mlx 0.32.5, `mlx_lm.generate`, greedy, 512 tokens, 2026-12-04) decodes the same code prompt at
+65.5 and 68.2 tok/s and the chat prompt at 66.8 and 70.2 tok/s: Pulsar 1.3.0's 290 tok/s writing code is 4.3× its
+average.
+
+Each change alone, same tool and model (2026-12-05, GPU time saved a step, every run with the same tokens both ways):
+
+| Change | Chat | Code |
+|---|---:|---:|
+| GDN heads in four parts (`SPLASH_GDN_PARTS`), 2 runs | 0.19, 0.33 ms | 0.31, 0.32 ms |
+
+Expert inputs straight into the multiply (`SPLASH_COOP_RHS_MOE`) saved 0.20 ms a step [0.13, 0.27] in one run over
+both prompts together (128 prompt tokens each).
+
+### Pulsar 1.2.2 vs Splash 1.7.6, the engine under Pulsar 1.3.0
+
+One session on the same M5 Max, 2026-12-04 23:07 to 23:33. The two servers took turns (Pulsar, Splash, Splash, Pulsar),
+6 runs an engine for each prompt and temperature, 512 tokens, a chat prompt and a code prompt of 32 to 97 tokens. The
+same mlx-community 4-bit models. On Qwen3.8-27B and Qwen3.6-35B-A3B both engines ran Inco AI's DFlash2 draft; on
+Inkling 2 Mini each ran its own default draft, Pulsar 1.2.2 thinkingmachines' `mtp.safetensors` and Splash 1.7.6
+incoai/Inkling-2-Mini-DFlash2. Median tok/s (lowest to highest of 6):
+
+| Model | Temperature | Prompt | Pulsar 1.2.2 | Splash 1.7.6 | Splash / Pulsar | Tokens a step, Pulsar / Splash |
+|---|---:|---|---:|---:|---:|---|
+| Qwen3.8-27B | 0 | chat | 78.8 (77.1-79.3) | 97.2 (94.1-104.9) | **1.23×** | 3.0 / 4.2 |
+| Qwen3.8-27B | 0 | code | 99.6 (98.0-100.4) | 138.8 (110.6-142.5) | **1.39×** | 3.8 / 5.8 |
+| Qwen3.8-27B | 1 | chat | 84.8 (76.3-97.2) | 85.1 (82.9-90.7) | 1.00× | 3.2 / 3.5 |
+| Qwen3.8-27B | 1 | code | 95.7 (93.8-114.7) | 100.1 (87.6-118.0) | 1.05× | 3.7 / 4.2 |
+| Qwen3.6-35B-A3B | 0 | chat | 289.2 (277.6-296.3) | 286.6 (268.8-297.0) | 0.99× | 3.3 / 3.9 |
+| Qwen3.6-35B-A3B | 0 | code | 375.5 (348.2-401.9) | 368.2 (332.0-384.4) | 0.98× | 4.5 / 5.2 |
+| Qwen3.6-35B-A3B | 1 | chat | 270.2 (238.1-295.8) | 266.9 (261.0-268.2) | 0.99× | 3.1 / 3.3 |
+| Qwen3.6-35B-A3B | 1 | code | 344.8 (328.2-360.7) | 357.7 (324.1-388.9) | 1.04× | 4.2 / 4.8 |
+| Inkling 2 Mini | 0 | chat | 91.0 (84.7-95.9) | 112.9 (108.3-125.1) | **1.24×** | 2.0 / 3.0 |
+| Inkling 2 Mini | 0 | code | 111.1 (108.6-132.5) | 143.0 (132.4-146.5) | **1.29×** | 2.8 / 3.8 |
+| Inkling 2 Mini | 1 | chat | 84.7 (79.3-99.9) | 111.4 (103.1-118.2) | **1.32×** | 2.0 / 2.5 |
+| Inkling 2 Mini | 1 | code | 113.8 (108.6-126.1) | 143.4 (130.5-171.8) | **1.26×** | 2.9 / 3.6 |
+
+Splash 1.7.6 keeps more tokens a step on every model. On Qwen3.6-35B-A3B the ranges overlap in every row. Pulsar 1.3.0
+adds its four changes to this engine; on Qwen3.8-27B the staged wide norm takes a further 1.5% off each decode step
+(1.00 and 1.03 ms of a 64-66 ms step, lockstep as above, identical text 288/288, 2026-12-05).
 
 ### Start times, Pulsar 1.2.2, Inkling 2 Mini
 

@@ -1,8 +1,9 @@
 <!-- Modified by Pulsar. (Splash's original README is docs/SPLASH-README.md.) -->
 <h1 align="center">Pulsar</h1>
 
-<p align="center">The fastest inference engine for Qwen3.8-27B, Qwen3.6-35B-A3B and Inkling 2 Mini on Apple Silicon.<br>
-A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels and smarter drafting.</p>
+<p align="center"><b>The fastest way to run Qwen and Inkling on a Mac.</b><br>
+Qwen4-35B-A3B writes code at 290 tokens a second on a MacBook Pro: over 4× stock MLX, and faster than Splash 1.7.6.<br>
+A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels.</p>
 
 <p align="center">
 <a href="https://github.com/loopai-hq/pulsar/releases/latest"><img src="https://img.shields.io/github/v/release/loopai-hq/pulsar?label=release" alt="Latest release"></a>
@@ -15,39 +16,42 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 <sub>Editing a pasted 210-line file: Pulsar 1.1.9 7.2 s, lithos-metal 0.1.2 18.7 s (first 1,884 tokens, 340 vs 132 tok/s).
 <a href="docs/media/lithos-edit.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
 
-- **347 tok/s** editing a pasted file with Qwen3.8-27B, peaking at 477
-- **326 tok/s** on Qwen3.6-35B-A3B
-- **1.42×** lithos-metal and **1.13×** Splash on Qwen3.8-27B
-- **1.27×** MTPLX writing code with Inkling 2 Mini
-
-Every token is checked by the full model, so you get the model's own answers, just sooner.
+- 🚀 **290 tok/s writing code** with Qwen4-35B-A3B: **4.3× stock MLX** (67 tok/s on the same prompt) and faster than
+  Splash 1.7.6 (1.03× writing code, 1.04× chatting, the same tokens)
+- ⚡ **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
+- 🧠 **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
+- ✅ **The model's own answers, just sooner**: the full model checks every guessed token before you see it
+- 🔌 **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
 ## Quick start
 
-Download `pulsar-1.2.2-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
+Download `pulsar-1.3.0-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
 
 ```bash
-tar -xzf pulsar-1.2.2-macos-arm64.tar.gz && cd pulsar
-./pulsar serve --model mlx-community/Qwen3.8-27B-4bit
+tar -xzf pulsar-1.3.0-macos-arm64.tar.gz && cd pulsar
+./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
 ```
 
 Open <http://127.0.0.1:8000> to chat. The server speaks the OpenAI and Anthropic APIs, so most apps can use it as is.
 
 | Model | Command | Disk |
 |---|---|---|
+| Qwen4-35B-A3B | `./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only` | 31.3 GB + 0.8 GB draft |
 | Qwen3.8-27B | `./pulsar serve --model mlx-community/Qwen3.8-27B-4bit` | 17.4 GB |
 | Qwen3.6-35B-A3B | `./pulsar serve --model mlx-community/Qwen3.6-35B-A3B-4bit` | 20.9 GB |
-| Inkling 2 Mini | `./pulsar serve --model mlx-community/Inkling-2-Mini-4bit` | 17.3 GB + 0.6 GB draft |
+| Inkling 2 Mini | `./pulsar serve --model mlx-community/Inkling-2-Mini-4bit` | 17.3 GB + 1.0 GB draft |
 
-The first run downloads the model and spends about 20 seconds setting up Python. A model's first start also prepares
-Pulsar's GPU kernels for your Mac, once (about a minute for Inkling 2 Mini, 2 to 3 minutes for the Qwen models);
-later starts are ready in seconds.
+The first run downloads the model and its draft and spends about 20 seconds setting up Python. A model's first start
+also prepares Pulsar's GPU kernels for your Mac, once; later starts are ready in seconds.
 
-- **Inkling 2 Mini** also fetches its draft, `mtp.safetensors` from
-  [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini), and serves the model's
-  text.
-- **24 GB Mac:** run `sudo sysctl iogpu.wired_limit_mb=20480` once (it lasts until a restart), and put
-  `SPLASH_TEXT_ONLY=1` in front of the serve command.
+- **Qwen4-35B-A3B** drafts with RadixArk's DFlash2,
+  [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2). This 4-bit conversion is
+  text only, so its command carries `--language-only`.
+- **Inkling 2 Mini** drafts with Inco AI's DFlash2,
+  [incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2). It reasons before it answers,
+  even with `"reasoning_effort": "none"`, so give it room (`max_tokens` 2048 or more).
+- **24 GB Mac:** run `sudo sysctl iogpu.wired_limit_mb=20480` once (it lasts until a restart), and add
+  `--language-only` to the serve command.
 - **Downloaded with a browser or AirDrop:** run `/usr/bin/xattr -dr com.apple.quarantine .` in the `pulsar` folder first.
 
 ### Use it with a coding agent
@@ -67,10 +71,12 @@ to use it anywhere.
 
 ## Performance
 
-M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking turns on the same prompts.
+MacBook Pro, M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking turns on the same prompts.
 
 | Model | Engine | Its tok/s | Pulsar's tok/s | Pulsar is |
 |---|---|---:|---:|---:|
+| Qwen4-35B-A3B, chat | Splash 1.7.6 | 197 | 205 | **1.04×** |
+| Qwen4-35B-A3B, code | Splash 1.7.6 | 283 | 290 | **1.03×** |
 | Qwen3.8-27B | lithos-metal 0.1.2 | 81.6 | 115.2 | **1.42×** |
 | Qwen3.8-27B | Splash 1.3.0 | 86.5 | 98.6 | **1.13×** |
 | Qwen3.8-27B | MTPLX | 64.9 | 125.0 | **1.93×** |
@@ -79,10 +85,12 @@ M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking turns on the 
 | Qwen3.8-27B | llama.cpp | 27.5 | 122.3 | **4.45×** |
 | Inkling 2 Mini, code | MTPLX 2.13.1 | 81.9 | 104.3 | **1.27×** |
 
-Qwen3.8-27B rows: Pulsar 1.1.7 (2026-10-14); the Splash and MTPLX rows Pulsar 1.1.5 (2026-10-10). Inkling 2 Mini:
-Pulsar 1.2.0 (2026-11-24). Each engine ran its own prompt set, so compare within a row. On Qwen3.6-35B-A3B, Pulsar
-writes 326 tok/s on average across 12 prompts (1.1.9, greedy, 2026-11-10). Pulsar 1.2.1 chats on Inkling 2 Mini
-1.056× as fast as 1.2.0 (87.7 against 82.3 tok/s, 2026-11-24).
+Qwen4-35B-A3B rows: Pulsar 1.3.0 (2026-12-05), step by step in one process against the same engine with Pulsar's
+changes off (Splash 1.7.6), with identical tokens. The rows below them ran earlier Pulsar versions: Qwen3.8-27B Pulsar
+1.1.7 (2026-10-14), the Splash and MTPLX rows Pulsar 1.1.5 (2026-10-10), Inkling 2 Mini Pulsar 1.2.0 (2026-11-24); each
+engine ran its own prompt set, so compare within a row. Pulsar 1.3.0 is faster again: it writes code 1.39× as fast as
+Pulsar 1.2.2 with Qwen3.8-27B and 1.29× with Inkling 2 Mini, and keeps 1.2.2's speed with Qwen3.6-35B-A3B (temperature 0,
+one session, 2026-12-04), where Pulsar 1.1.9 wrote 326 tok/s on average across 12 prompts (greedy, 2026-11-10).
 
 Every session, prompt and setting: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). What changed in each version:
 [Releases](https://github.com/loopai-hq/pulsar/releases).
@@ -90,17 +98,14 @@ Every session, prompt and setting: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Wha
 ## How it works
 
 A model writes one token (a word or part of one) at a time. Pulsar pairs it with a small draft model that guesses the
-next few tokens; the full model checks all the guesses in one step and keeps the ones it agrees with. On top of
-Splash, Pulsar adds:
+next few tokens; the full model checks all the guesses in one step and keeps the ones it agrees with. When an answer
+repeats your input, like an edit to a pasted file, guesses also come straight from the prompt.
 
-- **Guesses from your prompt.** When an answer repeats your input, like an edit to a pasted file, Pulsar takes its
-  guesses straight from the prompt and keeps many tokens per step.
-- **A lighter draft model.** It picks from a shorter list of the tokens the model writes most
-  (`data/head-ranked.u32`), so each guess costs less.
-- **Faster GPU kernels**, tuned by measurement on an M5 Max.
-- **Text-only mode.** `SPLASH_TEXT_ONLY=1` skips the image weights to leave more memory for context on smaller Macs.
+Pulsar 1.3.0 runs on Splash 1.7.6 and adds faster GPU kernels, tuned by measurement on an M5 Max. On Qwen4-35B-A3B
+they take 4.2% off each step in chat and 2.5% in code, with the same tokens.
 
-What each part does: [docs/WHATS-INSIDE.md](docs/WHATS-INSIDE.md). Every setting: [docs/SWITCHES.md](docs/SWITCHES.md).
+What each part does: [docs/WHATS-INSIDE.md](docs/WHATS-INSIDE.md). Pulsar's switches:
+[docs/SWITCHES.md](docs/SWITCHES.md).
 
 ## Videos
 
@@ -149,13 +154,14 @@ SPLASH_DRAFT_HEAD_IDS=$PWD/data/head-ranked.u32 ./pulsar serve --model incoai/Qw
 
 ## Models
 
-- [loopai-hq/Qwen3.8-27B-Pulsar](https://huggingface.co/loopai-hq/Qwen3.8-27B-Pulsar)
-- [loopai-hq/Qwen3.6-35B-A3B-Pulsar](https://huggingface.co/loopai-hq/Qwen3.6-35B-A3B-Pulsar)
+- Qwen4-35B-A3B: [mlx-community/Qwen4-35B-A3B-4bit-text](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit-text)
+  with the draft [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
+- Qwen3.8-27B: [mlx-community/Qwen3.8-27B-4bit](https://huggingface.co/mlx-community/Qwen3.8-27B-4bit) with the draft
+  [incoai/Qwen3.8-27B-DFlash2](https://huggingface.co/incoai/Qwen3.8-27B-DFlash2)
+- Qwen3.6-35B-A3B: [mlx-community/Qwen3.6-35B-A3B-4bit](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit)
+  with the draft [incoai/Qwen3.6-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen3.6-35B-A3B-DFlash2)
 - Inkling 2 Mini: [mlx-community/Inkling-2-Mini-4bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) with
-  the draft from [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
-
-The Qwen packages carry Inco AI's Splash model packages unchanged, with full credit, plus Pulsar's draft token list
-for Qwen3.8-27B.
+  the draft [incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2)
 
 ## Credits and license
 
@@ -164,8 +170,9 @@ THIRD_PARTY_NOTICES. If you build on Pulsar, keep the NOTICE file and credit Pul
 version 1.1.3.
 
 Thank you to [Inco AI](https://github.com/incoai) for [Splash](https://github.com/incoai/splash), the engine Pulsar is
-built on, and for the DFlash 2 draft models and model packages Pulsar runs; to the Qwen team for the Qwen models; to
-[thinkingmachines](https://huggingface.co/thinkingmachines) for Inkling 2 Mini and its draft; and to mlx-community for
-the 4-bit conversions. Splash's own README is [docs/SPLASH-README.md](docs/SPLASH-README.md). Third-party code keeps
+built on, and for the DFlash 2 draft models and model packages Pulsar runs; to
+[RadixArk](https://huggingface.co/RadixArk) for the Qwen4-35B-A3B draft; to the Qwen team for the Qwen models; to
+[thinkingmachines](https://huggingface.co/thinkingmachines) for Inkling 2 Mini; and to mlx-community for the 4-bit
+conversions. Splash's own README is [docs/SPLASH-README.md](docs/SPLASH-README.md). Third-party code keeps
 its own license ([THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)). Files changed from Splash say "Modified by Pulsar."; the
 full list is in [docs/CHANGED-FILES.md](docs/CHANGED-FILES.md).
