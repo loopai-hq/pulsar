@@ -20,17 +20,18 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
   app (377 vs 70 tok/s)
 - **1.11× Splash 1.7.6 per request in a coding agent**: Pulsar 1.3.1 replaying an OpenCode session with
   Qwen4-35B-A3B, the agent's 5 requests with tools (2026-12-05, [video](docs/media/qwen4-opencode.mp4))
-- **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
+- **The 1.3 engine writes code up to 1.39× as fast as Pulsar 1.2.2**: Splash 1.7.6, which Pulsar 1.3 is built on,
+  1.39× on Qwen3.8-27B and 1.29× on Inkling 2 Mini (2026-12-04)
 - **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
 - **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
 ## Quick start
 
-Download `pulsar-1.3.0-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
+Download `pulsar-1.3.1-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
 
 ```bash
-tar -xzf pulsar-1.3.0-macos-arm64.tar.gz && cd pulsar
+tar -xzf pulsar-1.3.1-macos-arm64.tar.gz && cd pulsar
 ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
 ```
 
@@ -94,7 +95,8 @@ geometric mean of the per-request ratios.
 Coding agent row: Pulsar 1.3.1 in the OpenCode session above, each engine's mean tok/s per request, the geometric mean
 over the 5 requests. Qwen4 chat and code rows: Pulsar 1.3.0 against the same engine with Pulsar's changes off
 (Splash 1.7.6), step by step in one process, with identical tokens (2026-12-05). The other rows ran earlier Pulsar versions (1.1.5 to 1.2.0), each engine
-on its own prompts, so compare within a row; Pulsar 1.3.0 writes code 1.39× as fast as 1.2.2 on Qwen3.8-27B. Every
+on its own prompts, so compare within a row; Splash 1.7.6, the engine Pulsar 1.3 is built on, writes code 1.39× as fast as
+Pulsar 1.2.2 on Qwen3.8-27B (2026-12-04). Every
 session, prompt and setting: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## How it works
