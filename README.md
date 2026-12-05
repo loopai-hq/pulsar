@@ -107,8 +107,8 @@ Real-time replays of measured token timings on an M5 Max (40-core GPU), greedy. 
 <tr>
 <td width="50%"><a href="docs/media/qwen4-app.mp4"><img src="docs/media/qwen4-app.webp" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same prompt, a Python CLI todo app. Over the first 876 tokens of each engine's own answer, Pulsar takes 2.35 s (376 tok/s), MLX-LM 12.75 s (69 tok/s)."></a><br>
 <sub>Qwen4-35B-A3B writing a Python app: Pulsar 1.3.0 2.35 s · MLX-LM 0.32.3.dev27 12.75 s (first 876 tokens; 376 vs 69 tok/s)</sub></td>
-<td width="50%"><a href="docs/media/lithos-edit.mp4"><img src="docs/media/lithos-edit.webp" alt="Pulsar 1.1.9 and lithos-metal 0.1.2 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.2 s, lithos-metal 18.7 s."></a><br>
-<sub>Editing a pasted file: Pulsar 1.1.9 7.2 s · lithos-metal 0.1.2 18.7 s (first 1,884 tokens; 340 vs 132 tok/s)</sub></td>
+<td width="50%"><a href="docs/media/q38-edit.mp4"><img src="docs/media/q38-edit.webp" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen3.8-27B on the same edit of a pasted 210-line Python file. Over the first 1,884 tokens of each engine's own answer, Pulsar takes 6.74 s (334 tok/s), MLX-LM 61.98 s (31 tok/s)."></a><br>
+<sub>Qwen3.8-27B editing a pasted file: Pulsar 1.3.0 6.74 s · MLX-LM 0.32.3.dev27 61.98 s (first 1,884 tokens; 334 vs 31 tok/s)</sub></td>
 </tr>
 <tr>
 <td width="50%"><a href="docs/media/code-edit.mp4"><img src="docs/media/code-edit.webp" alt="Pulsar 1.1.9, Splash 1.6.0 and MLX-LM 0.31.3 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.0 s, Splash 11.7 s, MLX-LM 67.2 s."></a><br>
@@ -121,6 +121,10 @@ Real-time replays of measured token timings on an M5 Max (40-core GPU), greedy. 
 <sub>A particle-galaxy app in one shot: Pulsar 24.7 s, Splash 1.6.0 27.3 s (the same 3,759-token answer), then the app runs</sub></td>
 <td width="50%"><a href="docs/media/moe-chat.mp4"><img src="docs/media/moe-chat.webp" alt="Pulsar 1.1.9 and Pulsar 1.1.8 run Qwen3.6-35B-A3B on the same chat prompt. Each writes 1,024 tokens; 1.1.9 at 284 tok/s, 1.1.8 at 273 tok/s."></a><br>
 <sub>Qwen3.6-35B-A3B chat: 1,024 tokens at 284 tok/s (Pulsar 1.1.9) vs 273 (1.1.8)</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/media/lithos-edit.mp4"><img src="docs/media/lithos-edit.webp" alt="Pulsar 1.1.9 and lithos-metal 0.1.2 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.2 s, lithos-metal 18.7 s."></a><br>
+<sub>Editing a pasted file: Pulsar 1.1.9 7.2 s · lithos-metal 0.1.2 18.7 s (first 1,884 tokens; 340 vs 132 tok/s)</sub></td>
 </tr>
 </table>
 
