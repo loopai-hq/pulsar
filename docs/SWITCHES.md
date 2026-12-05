@@ -1,8 +1,9 @@
 # Switches
 
-Pulsar 1.3.0's changes to Splash 1.7.6 each have an environment variable. All are on by default; `=0` in front of the
-serve command turns one off and runs Splash 1.7.6's path for that part, for example
+Pulsar's changes to Splash 1.7.6 each have an environment variable. The table lists the four that came with 1.3.0, all
+on by default; `=0` in front of the serve command turns one off and runs Splash 1.7.6's path for that part, for example
 `SPLASH_GDN_PARTS=0 ./pulsar serve --model mlx-community/Qwen3.8-27B-4bit`. The defaults are the tuned settings.
+1.3.1 adds more GPU kernel and drafting changes on top of 1.3.0's four.
 
 - Each change gives the same output bits as Splash 1.7.6's path for that part.
 - [WHATS-INSIDE.md](WHATS-INSIDE.md) explains what each part does and what it gained.

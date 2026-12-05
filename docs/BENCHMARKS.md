@@ -20,6 +20,33 @@ confidence interval, written [low, high], is the range the true average falls in
 
 ## M5 Max (40-core GPU, 128 GB)
 
+### Pulsar 1.3.1 vs Splash 1.7.6, Qwen4-35B-A3B in a coding agent
+
+An OpenCode session with Qwen4-35B-A3B, replayed on each engine: the agent's 5 requests with tools, sent in order,
+4 passes a run, each run with its own fixed seeds. Pulsar 1.3.1 ran twice (8 passes) and Splash 1.7.6 once (4
+passes), back to back on the same M5 Max, 2026-12-05 14:30 to 15:01. A request's ratio is Pulsar's mean tok/s over
+its passes (both runs) over Splash's; the result is the geometric mean of the 5 ratios.
+
+| Request | Pulsar 1.3.1 vs Splash 1.7.6 |
+|---|---:|
+| 1 | 1.092× |
+| 2 | 1.209× |
+| 3 | 0.985× |
+| 4 | 1.175× |
+| 5 | 1.127× |
+| All 5 (geometric mean) | **1.11×** (95% range 1.07–1.16×) |
+
+On request 3, Pulsar is about even with Splash (0.985×). Over the whole session (every pass's output tokens over its
+decode time), Pulsar wrote 316.2 and 367.5 tok/s in its two runs and Splash 305.6: 1.03× and 1.20×. That total swings
+with answer length: request 1 ran 95 to 10,370 tokens a pass.
+
+| Median per decode step | Pulsar 1.3.1, run 1 / run 2 | Splash 1.7.6 |
+|---|---:|---:|
+| Tokens a step | 3.70 / 4.25 | 3.95 |
+| ms a step | 14.39 / 14.80 | 14.74 |
+
+Both engines keep the model's own answers: the full model checks every guessed token (exact speculative decoding).
+
 ### Pulsar 1.3.0 vs MLX-LM, Qwen4-35B-A3B, served
 
 The published Pulsar 1.3.0 package (`pulsar serve`, its defaults, the RadixArk DFlash2 draft) and MLX-LM 0.32.3.dev27

@@ -1,11 +1,18 @@
 # What we built
 
-Pulsar 1.3.0 is Splash 1.7.6's engine with four GPU changes. Compared with Splash 1.7.6, the engine's `runtime/`
-folder has **20 files changed, 590 lines added and 166 removed**.
+Pulsar 1.3.1 is Splash 1.7.6's engine with GPU changes: 1.3.1 adds more GPU kernel and drafting changes on top of
+1.3.0's four below. Compared with Splash 1.7.6, the engine's `runtime/` folder has **84 files changed, 24,999 lines
+added and 883 removed** (1.3.0: 20 files, 590 lines added, 166 removed).
 
 - The model weights, the draft models and the rule that the full model checks every token stay the same.
 - Each change gives the same output bits as Splash 1.7.6's path. On Qwen4-35B-A3B the engine wrote the same tokens with
-  all four on and all four off, at every one of 288 steps, in chat and in code.
+  1.3.0's four on and all four off, at every one of 288 steps, in chat and in code.
+
+## Pulsar 1.3.1 in a coding agent
+
+Replaying an OpenCode session with Qwen4-35B-A3B (the agent's 5 requests with tools, 4 passes a run, back to back on
+an M5 Max, 2026-12-05), Pulsar 1.3.1 is **1.11×** as fast as Splash 1.7.6 per request (95% range 1.07–1.16×).
+Per request: [BENCHMARKS.md](BENCHMARKS.md#pulsar-131-vs-splash-176-qwen4-35b-a3b-in-a-coding-agent).
 
 ## How the engine writes an answer
 
@@ -20,7 +27,7 @@ Speed is in tok/s: tokens written per second. Every gain below was measured on a
 running each step twice, change on and change off, in turns
 (see [BENCHMARKS.md](BENCHMARKS.md#pulsar-130-vs-splash-176-qwen4-35b-a3b)).
 
-## All four together, Qwen4-35B-A3B
+## 1.3.0's four together, Qwen4-35B-A3B
 
 | Prompt | Splash 1.7.6 | Pulsar 1.3.0 | Pulsar is |
 |---|---:|---:|---:|
@@ -29,7 +36,7 @@ running each step twice, change on and change off, in turns
 
 On Qwen3.8-27B they take 1.5% off each decode step.
 
-## The four changes
+## 1.3.0's four changes
 
 1. **Qwen4's mixes run inside the next kernels** (`SPLASH_Q4_FOLD`). Qwen4-35B-A3B adds up its experts' outputs and
    mixes its four hyper-connection streams twice a layer. Those sums now run inside the neighbouring kernels (the

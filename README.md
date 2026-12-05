@@ -2,7 +2,7 @@
 <h1 align="center">Pulsar</h1>
 
 <p align="center"><b>The fastest way to run Qwen and Inkling on a Mac.</b><br>
-Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and faster than Splash 1.7.6.<br>
+Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and 1.11× Splash 1.7.6 per request in a coding agent.<br>
 A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels.</p>
 
 <p align="center">
@@ -17,7 +17,9 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 <a href="docs/media/qwen4-edit.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
 
 - **698 tok/s editing code** with Qwen4-35B-A3B: **12× MLX-LM** on the same prompt (58 tok/s), **5.4×** writing an
-  app (377 vs 70 tok/s), and faster than Splash 1.7.6 (1.03× writing code, 1.04× chatting, the same tokens)
+  app (377 vs 70 tok/s)
+- **1.11× Splash 1.7.6 per request in a coding agent**: Pulsar 1.3.1 replaying an OpenCode session with
+  Qwen4-35B-A3B, the agent's 5 requests with tools (2026-12-05)
 - **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
 - **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
@@ -71,6 +73,11 @@ Pulsar is in [`.claude/skills/pulsar`](.claude/skills/pulsar/SKILL.md): copy it 
 
 MacBook Pro, M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking turns on the same prompts.
 
+**Pulsar 1.3.1 in a coding agent:** an OpenCode session with Qwen4-35B-A3B (the agent's 5 requests with tools),
+replayed on both engines back to back (2026-12-05, 14:30 to 15:01), 4 passes a run, each run with its own fixed
+seeds: per request, Pulsar 1.3.1 (2 runs) is **1.11×** as fast as Splash 1.7.6 (1 run), 95% range 1.07–1.16×, the
+geometric mean of the per-request ratios.
+
 | Model | Engine | Its tok/s | Pulsar's tok/s | Pulsar is |
 |---|---|---:|---:|---:|
 | Qwen4-35B-A3B, chat | Splash 1.7.6 | 197 | 205 | **1.04×** |
@@ -94,8 +101,9 @@ A model writes one token (a word or part of one) at a time. Pulsar pairs it with
 next few tokens; the full model checks all the guesses in one step and keeps the ones it agrees with. When an answer
 repeats your input, like an edit to a pasted file, guesses also come straight from the prompt.
 
-Pulsar 1.3.0 runs on Splash 1.7.6 and adds faster GPU kernels, tuned by measurement on an M5 Max. On Qwen4-35B-A3B
-they take 4.2% off each step in chat and 2.5% in code, with the same tokens. Details:
+Pulsar 1.3.1 runs on Splash 1.7.6 and adds faster GPU kernels, tuned by measurement on an M5 Max. On Qwen4-35B-A3B,
+1.3.0's four kernel changes take 4.2% off each step in chat and 2.5% in code with the same tokens; 1.3.1 adds more GPU
+kernel and drafting changes on top of them. Details:
 [docs/WHATS-INSIDE.md](docs/WHATS-INSIDE.md) and [docs/SWITCHES.md](docs/SWITCHES.md).
 
 ## Videos
