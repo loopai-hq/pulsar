@@ -99,6 +99,23 @@ on its own prompts, so compare within a row; Splash 1.7.6, the engine Pulsar 1.3
 Pulsar 1.2.2 on Qwen3.8-27B (2026-12-04). Every
 session, prompt and setting: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
+### Several requests at once
+
+Total tok/s with Qwen4-35B-A3B, Pulsar 1.3.1 vs Splash 1.7.6:
+
+| | 1 at a time | 2 at once | 4 at once | 8 at once |
+|---|---:|---:|---:|---:|
+| Writing code | 283 vs 208 (**1.36×**) | 400 vs 307 (**1.30×**) | 516 vs 436 (**1.18×**) | 651 vs 575 (**1.13×**) |
+| Editing a pasted file | 370 vs 309 (**1.20×**) | | 602 vs 554 (**1.09×**) | |
+| Coding agent | 223 vs 213 (**1.05×**) | | | 437 vs 411 (**1.06×**) |
+
+Each engine as served with `--max-concurrent-requests 8` (the default is 4) and Qwen's defaults (temperature 1.0,
+top_p 0.95, top_k 20, thinking on), writing its own answers; total tok/s is all output tokens over all wall time, the
+median of 2 runs (coding agent 1 at a time: 1 run), the two engines in separate runs 15 minutes apart (2026-12-05). The
+code row above (1.03×) times both engines on identical tokens, so it shows the kernels alone; this table runs each
+engine as served, its own answers and drafting included: writing code one request at a time, Pulsar kept 3.64 tokens a
+step at 12.8 ms a step, Splash 3.46 at 16.5 ms.
+
 ## How it works
 
 A model writes one token (a word or part of one) at a time. Pulsar pairs it with a small draft model that guesses the

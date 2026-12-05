@@ -47,6 +47,53 @@ with answer length: request 1 ran 95 to 10,370 tokens a pass.
 
 Both engines keep the model's own answers: the full model checks every guessed token (exact speculative decoding).
 
+### Pulsar 1.3.1 vs Splash 1.7.6, Qwen4-35B-A3B, several requests at once
+
+Total tok/s with 1 to 8 requests at once on one server, the same M5 Max, 2026-12-05: Pulsar 1.3.1 from 18:53 to
+18:59, then Splash 1.7.6 from 19:14 to 19:20, one engine at a time. Both served mlx-community/Qwen4-35B-A3B-4bit-text
+with the RadixArk/Qwen4-35B-A3B-Dflash2 draft, `--language-only` and `--max-concurrent-requests 8` (the default is 4,
+so 8 requests run at once), at Qwen's defaults (temperature 1.0, top_p 0.95, top_k 20, thinking on), each engine
+writing its own answers.
+
+- **Writing code:** 8 different coding prompts (37 to 50 prompt tokens), each capped at 1,024 tokens, sent in groups of
+  N until all 8 are answered, so every N does the same work.
+- **Editing a pasted file:** the README's edit prompt (a 210-line Python file, 1,835 prompt tokens), 4 copies capped at
+  2,048 tokens, one at a time and all 4 at once.
+- **Coding agent:** OpenCode's first request of a session (its system prompt and 13 tools, 23,236 to 23,249 prompt
+  tokens) with each of the 8 coding prompts as the user turn, capped at 1,024 tokens, one at a time and 8 at once, as an
+  agent starts subagents.
+
+A row's total tok/s is its output tokens over its wall time, each group of N timed from its start to its last answer.
+Each run did every row twice (coding agent 1 at a time once); a cell is the median of the runs.
+
+| Prompt | At once | Pulsar 1.3.1, runs | Splash 1.7.6, runs | Pulsar | Splash | Pulsar is |
+|---|---:|---|---|---:|---:|---:|
+| Writing code | 1 | 282.2, 283.7 | 205.6, 211.3 | 283 | 208 | **1.36×** |
+| Writing code | 2 | 403.6, 395.7 | 325.0, 288.2 | 400 | 307 | **1.30×** |
+| Writing code | 4 | 522.0, 510.7 | 466.2, 406.6 | 516 | 436 | **1.18×** |
+| Writing code | 8 | 640.0, 662.7 | 603.3, 547.0 | 651 | 575 | **1.13×** |
+| Editing a pasted file | 1 | 327.3, 412.7 | 326.4, 290.8 | 370 | 309 | **1.20×** |
+| Editing a pasted file | 4 | 578.9, 624.5 | 641.4, 466.0 | 602 | 554 | **1.09×** |
+| Coding agent | 1 | 222.6 | 212.6 | 223 | 213 | **1.05×** |
+| Coding agent | 8 | 335.7, 539.1 | 316.2, 505.6 | 437 | 411 | **1.06×** |
+
+Tokens and ms a decode step, from each server's log line for every answer (its output, tok/s and tokens a step): a
+row's output tokens over its decode steps, and its decode time over the same steps, both runs together.
+
+| Prompt | At once | Tokens a step, Pulsar / Splash | ms a step, Pulsar / Splash |
+|---|---:|---:|---:|
+| Writing code | 1 | 3.64 / 3.46 | 12.8 / 16.5 |
+| Writing code | 2 | 3.45 / 3.39 | 16.5 / 21.1 |
+| Writing code | 4 | 3.33 / 3.50 | 22.4 / 27.9 |
+| Writing code | 8 | 3.35 / 3.34 | 34.0 / 38.5 |
+| Editing a pasted file | 1 | 5.61 / 5.47 | 15.2 / 17.6 |
+| Editing a pasted file | 4 | 4.63 / 5.03 | 25.3 / 29.4 |
+| Coding agent | 1 | 3.29 / 3.30 | 14.7 / 15.4 |
+| Coding agent | 8 | 3.09 / 3.10 | 33.3 / 34.1 |
+
+The Qwen4 code row of "Pulsar 1.3.0 vs Splash 1.7.6" below times both engines on identical tokens, so it shows the
+kernels alone (1.03×); this table runs each engine as served, its own answers and drafting included.
+
 ### Pulsar 1.3.0 vs MLX-LM, Qwen4-35B-A3B, served
 
 The published Pulsar 1.3.0 package (`pulsar serve`, its defaults, the RadixArk DFlash2 draft) and MLX-LM 0.32.3.dev27
