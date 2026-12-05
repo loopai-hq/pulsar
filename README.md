@@ -19,7 +19,7 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 - **698 tok/s editing code** with Qwen4-35B-A3B: **12× MLX-LM** on the same prompt (58 tok/s), **5.4×** writing an
   app (377 vs 70 tok/s)
 - **1.11× Splash 1.7.6 per request in a coding agent**: Pulsar 1.3.1 replaying an OpenCode session with
-  Qwen4-35B-A3B, the agent's 5 requests with tools (2026-12-05)
+  Qwen4-35B-A3B, the agent's 5 requests with tools (2026-12-05, [video](docs/media/qwen4-opencode.mp4))
 - **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
 - **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
@@ -108,10 +108,17 @@ kernel and drafting changes on top of them. Details:
 
 ## Videos
 
-Real-time replays of measured token timings on an M5 Max (40-core GPU), greedy. Pulsar 1.3.0 videos (2026-12-05)
-come first, then Pulsar 1.1.9 (November 2026). Engines in a video ran in the same session, one at a time.
+Real-time replays of measured token timings on an M5 Max (40-core GPU). Pulsar 1.3.1 in OpenCode comes first (2026-12-05,
+temperature 1, as OpenCode sends it), then Pulsar 1.3.0 (2026-12-05) and Pulsar 1.1.9 (November 2026), greedy. Engines
+in a video ran in the same session, one at a time.
 
 <table>
+<tr>
+<td width="50%"><a href="docs/media/qwen4-opencode.mp4"><img src="docs/media/qwen4-opencode.webp" alt="Pulsar 1.3.1 and Splash 1.7.6 run turns 3 to 6 of a captured OpenCode session with Qwen4-35B-A3B: write 3 files, run the tests, run the tool, sum up. Each engine writes its own answers, so the lengths differ: in this pass Pulsar writes 3,154 tokens in 7.50 s, Splash 3,489 in 9.51 s."></a><br>
+<sub>Qwen4-35B-A3B in OpenCode, turns 3-6 (write 3 files, run the tests and the tool, sum up), one pass: Pulsar 1.3.1 · Splash 1.7.6. Over all passes, Pulsar is 1.11× per request (95% 1.07–1.16×)</sub></td>
+<td width="50%"><a href="docs/media/qwen4-opencode-last.mp4"><img src="docs/media/qwen4-opencode-last.webp" alt="Pulsar 1.3.1 and Splash 1.7.6 run the last turn of the same OpenCode session, a 39,727-token context, where the agent sums up what it wrote. Over the first 410 tokens of each engine's own answer, Pulsar takes 1.71 s, Splash 2.01 s."></a><br>
+<sub>The same session's last turn (39,727-token context, the agent sums up), one pass: Pulsar 1.3.1 1.71 s · Splash 1.7.6 2.01 s (first 410 tokens)</sub></td>
+</tr>
 <tr>
 <td width="50%"><a href="docs/media/qwen4-app.mp4"><img src="docs/media/qwen4-app.webp" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same prompt, a Python CLI todo app. Over the first 876 tokens of each engine's own answer, Pulsar takes 2.35 s (376 tok/s), MLX-LM 12.75 s (69 tok/s)."></a><br>
 <sub>Qwen4-35B-A3B writing a Python app: Pulsar 1.3.0 2.35 s · MLX-LM 0.32.3.dev27 12.75 s (first 876 tokens; 376 vs 69 tok/s)</sub></td>
