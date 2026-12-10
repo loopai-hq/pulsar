@@ -28,10 +28,10 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 
 ## Quick start
 
-Download `pulsar-1.3.1-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
+Download `pulsar-1.3.2-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
 
 ```bash
-tar -xzf pulsar-1.3.1-macos-arm64.tar.gz && cd pulsar
+tar -xzf pulsar-1.3.2-macos-arm64.tar.gz && cd pulsar
 ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
 ```
 
