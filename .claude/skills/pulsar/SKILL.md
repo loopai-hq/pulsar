@@ -1,11 +1,11 @@
 ---
 name: pulsar
-description: Install, start, connect and stop Pulsar, the local Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B and Inkling 2 Mini server for Apple Silicon. Use when the user wants to run Pulsar or point a coding agent (OpenCode, Claude Code, Codex, Hermes) at it.
+description: Install, start, connect and stop Pulsar, the local Muse Glimmer 1.5, Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B and Inkling 2 Mini server for Apple Silicon. Use when the user wants to run Pulsar or point a coding agent (OpenCode, Claude Code, Codex, Hermes) at it.
 ---
 
 # Pulsar
 
-Pulsar serves Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B or Inkling 2 Mini on one Apple silicon Mac, with the OpenAI
+Pulsar serves Muse Glimmer 1.5, Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B or Inkling 2 Mini on one Apple silicon Mac, with the OpenAI
 and Anthropic APIs on `http://127.0.0.1:8000`. Commands below run from the `pulsar` folder of the download. If you
 don't know where it is, ask the user.
 
@@ -17,10 +17,10 @@ don't know where it is, ask the user.
 
 ## 2. Install (once)
 
-Download `pulsar-1.3.2-macos-arm64.tar.gz` from https://github.com/loopai-hq/pulsar/releases/latest, then:
+Download `pulsar-1.4.0-macos-arm64.tar.gz` from https://github.com/loopai-hq/pulsar/releases/latest, then:
 
 ```bash
-tar -xzf pulsar-1.3.2-macos-arm64.tar.gz && cd pulsar
+tar -xzf pulsar-1.4.0-macos-arm64.tar.gz && cd pulsar
 ```
 
 If `./pulsar` says macOS quarantined the download, run the `xattr` command it prints. Each model downloads on its
@@ -31,6 +31,7 @@ first `serve`. Building from source needs Xcode; see the README.
 Run one in its own terminal or as a background process, and leave it running:
 
 ```bash
+./pulsar serve --model meta-models/Muse-Glimmer-1.5-30B-INT4                      # 18 GB
 ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only     # 32 GB
 ./pulsar serve --model mlx-community/Qwen3.8-27B-4bit                            # 20 GB
 ./pulsar serve --model mlx-community/Qwen3.6-35B-A3B-4bit                        # 21 GB
@@ -38,7 +39,9 @@ Run one in its own terminal or as a background process, and leave it running:
 ```
 
 - Each model's first `serve` also fetches its draft by itself: `RadixArk/Qwen4-35B-A3B-Dflash2` (0.8 GB) for
-  Qwen4-35B-A3B, Inco AI's DFlash2 drafts for the others.
+  Qwen4-35B-A3B, Meta's `meta-models/Muse-Glimmer-1.5-30B-INT4-assistant` (1.8 GB) for Muse Glimmer 1.5,
+  Inco AI's DFlash2 drafts for the others.
+- Muse Glimmer 1.5: text only for now; image input gets a clear error.
 - Qwen4-35B-A3B: this 4-bit conversion is text only, so its command needs `--language-only`.
 - Inkling 2 Mini reasons before it answers, even with `"reasoning_effort": "none"`; give it `max_tokens` 2048 or more.
 - The first start prepares Pulsar's GPU kernels for this Mac; later starts are ready in seconds.

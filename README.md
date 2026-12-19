@@ -1,8 +1,9 @@
 <!-- Modified by Pulsar. (Splash's original README is docs/SPLASH-README.md.) -->
 <h1 align="center">Pulsar</h1>
 
-<p align="center"><b>The fastest way to run Qwen and Inkling on a Mac.</b><br>
+<p align="center"><b>The fastest way to run Qwen, Inkling and Muse Glimmer on a Mac.</b><br>
 Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and 1.11× Splash 1.7.6 per request in a coding agent.<br>
+New: Muse Glimmer 1.5 runs at up to 348 tok/s on an M5 Max, where Meta publishes 50 to 55.6.<br>
 A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels.</p>
 
 <p align="center">
@@ -22,20 +23,22 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
   Qwen4-35B-A3B, the agent's 5 requests with tools (2026-12-05, [video](docs/media/qwen4-opencode.mp4))
 - **The 1.3 engine writes code up to 1.39× as fast as Pulsar 1.2.2**: Splash 1.7.6, which Pulsar 1.3 is built on,
   1.39× on Qwen3.8-27B and 1.29× on Inkling 2 Mini (2026-12-04)
-- **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
+- **Five top open models, one command each**: Muse Glimmer 1.5 (new), Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.6-35B-A3B,
+  Inkling 2 Mini
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
 - **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
-**New in 1.3.2 (2026-12-19):** a fix for Qwen4-35B-A3B output on M3 and M4 Macs
-([#1](https://github.com/loopai-hq/pulsar/issues/1), [#2](https://github.com/loopai-hq/pulsar/issues/2)). On M5, the
-same answers and speed as 1.3.1. [Release notes](https://github.com/loopai-hq/pulsar/releases/tag/v1.3.2)
+**New in 1.4.0 (2026-12-19):** Meta's Muse Glimmer 1.5 (30B, text) with its DFlash2 draft, 71 to 348 tok/s on an
+M5 Max ([table](#muse-glimmer-15)). Also in it: 1.3.2's fix for Qwen4-35B-A3B on M3 and M4 Macs
+([#1](https://github.com/loopai-hq/pulsar/issues/1), [#2](https://github.com/loopai-hq/pulsar/issues/2)).
+[Release notes](https://github.com/loopai-hq/pulsar/releases/tag/v1.4.0)
 
 ## Quick start
 
-Download `pulsar-1.3.2-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
+Download `pulsar-1.4.0-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
 
 ```bash
-tar -xzf pulsar-1.3.2-macos-arm64.tar.gz && cd pulsar
+tar -xzf pulsar-1.4.0-macos-arm64.tar.gz && cd pulsar
 ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
 ```
 
@@ -43,12 +46,14 @@ Open <http://127.0.0.1:8000> to chat. The server speaks the OpenAI and Anthropic
 
 | Model | Command | Download |
 |---|---|---|
+| [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4) | `./pulsar serve --model meta-models/Muse-Glimmer-1.5-30B-INT4` | 16.0 GB + 1.8 GB draft |
 | [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit-text) | `./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only` | 31.3 GB + 0.8 GB draft |
 | [Qwen3.8-27B](https://huggingface.co/mlx-community/Qwen3.8-27B-4bit) | `./pulsar serve --model mlx-community/Qwen3.8-27B-4bit` | 17.4 GB |
 | [Qwen3.6-35B-A3B](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) | `./pulsar serve --model mlx-community/Qwen3.6-35B-A3B-4bit` | 20.9 GB |
 | [Inkling 2 Mini](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | `./pulsar serve --model mlx-community/Inkling-2-Mini-4bit` | 17.3 GB + 1.0 GB draft |
 
 Each model downloads with its DFlash2 draft:
+[meta-models/Muse-Glimmer-1.5-30B-INT4-assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant),
 [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2),
 [incoai/Qwen3.8-27B-DFlash2](https://huggingface.co/incoai/Qwen3.8-27B-DFlash2),
 [incoai/Qwen3.6-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen3.6-35B-A3B-DFlash2),
@@ -57,6 +62,7 @@ Each model downloads with its DFlash2 draft:
 - **First run:** downloads the model and its draft and sets up Python (about 20 seconds). A model's first start also
   prepares its GPU kernels for your Mac, once; later starts are ready in seconds.
 - **Qwen4-35B-A3B:** this 4-bit conversion is text only, so its command carries `--language-only`.
+- **Muse Glimmer 1.5:** text in, text out for now; Pulsar answers image input with a clear error.
 - **Inkling 2 Mini** reasons before it answers, even with `"reasoning_effort": "none"`: give it `max_tokens` 2048 or more.
 - **24 GB Mac:** run `sudo sysctl iogpu.wired_limit_mb=20480` once (it lasts until a restart) and add `--language-only`.
 - **Downloaded with a browser or AirDrop:** run `/usr/bin/xattr -dr com.apple.quarantine .` in the `pulsar` folder first.
@@ -77,6 +83,23 @@ Pulsar is in [`.claude/skills/pulsar`](.claude/skills/pulsar/SKILL.md): copy it 
 ## Performance
 
 MacBook Pro, M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking turns on the same prompts.
+
+### Muse Glimmer 1.5
+
+Pulsar 1.4.0 with Meta's INT4 model and DFlash2 draft, 16 guessed tokens checked a step (2026-12-19, the installed
+download, greedy, reasoning effort xhigh, one run per cell, tok/s from first token to done):
+
+| Context | Chat | Code edit | Agent with tools | Meta's published M5 Max figure |
+|---|---:|---:|---:|---:|
+| 128 tokens | 71.7 | 145.3 | 97.4 | 55.6 |
+| 2K | 120.9 | 151.0 | 348.3 | 50.0 |
+| 16K | 98.5 | 156.4 | 169.7 | 50.0 at 8K, 49.8 at 32K |
+
+34,960 output tokens over the 9 cells, 122 tok/s overall. Meta's figures are from its Muse Glimmer 1.5 announcement
+(8 tokens a step, averaged over its own traces), not a run on these prompts. On chat, code and tool-call prompts, the
+final answers, tool names and arguments match Hugging Face Transformers' greedy output word for word.
+
+### Qwen and Inkling
 
 **Pulsar 1.3.1 in a coding agent:** an OpenCode session with Qwen4-35B-A3B (the agent's 5 requests with tools),
 replayed on both engines back to back (2026-12-05, 14:30 to 15:01), 4 passes a run, each run with its own fixed
@@ -163,7 +186,7 @@ fastkernel until version 1.1.3.
 Thank you to [Inco AI](https://github.com/incoai) for [Splash](https://github.com/incoai/splash), the engine Pulsar is
 built on, and for the DFlash 2 draft models and model packages Pulsar runs; to
 [RadixArk](https://huggingface.co/RadixArk) for the Qwen4-35B-A3B draft; to the Qwen team for the Qwen models; to
-[thinkingmachines](https://huggingface.co/thinkingmachines) for Inkling 2 Mini; and to mlx-community for the 4-bit
+[thinkingmachines](https://huggingface.co/thinkingmachines) for Inkling 2 Mini; to [Meta](https://huggingface.co/meta-models) for Muse Glimmer 1.5 and its draft; and to mlx-community for the 4-bit
 conversions. Splash's own README is [docs/SPLASH-README.md](docs/SPLASH-README.md). Third-party code keeps
 its own license ([THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)). Files changed from Splash say "Modified by Pulsar."; the
 full list is in [docs/CHANGED-FILES.md](docs/CHANGED-FILES.md).
