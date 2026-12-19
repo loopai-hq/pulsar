@@ -26,6 +26,10 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
 - **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
+**New in 1.3.2 (2026-12-19):** a fix for Qwen4-35B-A3B output on M3 and M4 Macs
+([#1](https://github.com/loopai-hq/pulsar/issues/1), [#2](https://github.com/loopai-hq/pulsar/issues/2)). On M5, the
+same answers and speed as 1.3.1. [Release notes](https://github.com/loopai-hq/pulsar/releases/tag/v1.3.2)
+
 ## Quick start
 
 Download `pulsar-1.3.2-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
