@@ -3,7 +3,7 @@
 
 <p align="center"><b>The fastest way to run Qwen, Inkling and Muse Glimmer on a Mac.</b><br>
 Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and 1.11× Splash 1.7.6 per request in a coding agent.<br>
-New: Muse Glimmer 1.5 runs at up to 348 tok/s on an M5 Max, where Meta publishes 50 to 55.6.<br>
+New: Muse Glimmer 1.5 chats at 72 to 121 tok/s and edits code at 145 to 156 tok/s on an M5 Max, where Meta publishes 50 to 55.6.<br>
 A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels.</p>
 
 <p align="center">
@@ -28,8 +28,8 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
 - **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
-**New in 1.4.0 (2026-12-19):** Meta's Muse Glimmer 1.5 (30B, text) with its DFlash2 draft, 71 to 348 tok/s on an
-M5 Max ([table](#muse-glimmer-15)). Also in it: 1.3.2's fix for Qwen4-35B-A3B on M3 and M4 Macs
+**New in 1.4.0 (2026-12-19):** Meta's Muse Glimmer 1.5 (30B, text) with its DFlash2 draft: chat at 72 to 121 tok/s
+and code edits at 145 to 156 tok/s on an M5 Max ([table](#muse-glimmer-15)). Also in it: 1.3.2's fix for Qwen4-35B-A3B on M3 and M4 Macs
 ([#1](https://github.com/loopai-hq/pulsar/issues/1), [#2](https://github.com/loopai-hq/pulsar/issues/2)).
 [Release notes](https://github.com/loopai-hq/pulsar/releases/tag/v1.4.0)
 
@@ -92,11 +92,13 @@ download, greedy, reasoning effort xhigh, one run per cell, tok/s from first tok
 | Context | Chat | Code edit | Agent with tools | Meta's published M5 Max figure |
 |---|---:|---:|---:|---:|
 | 128 tokens | 71.7 | 145.3 | 97.4 | 55.6 |
-| 2K | 120.9 | 151.0 | 348.3 | 50.0 |
+| 2K | 120.9 | 151.0 | 348.3¹ | 50.0 |
 | 16K | 98.5 | 156.4 | 169.7 | 50.0 at 8K, 49.8 at 32K |
 
-34,960 output tokens over the 9 cells, 122 tok/s overall. Meta's figures are from its Muse Glimmer 1.5 announcement
-(8 tokens a step, averaged over its own traces), not a run on these prompts. On chat, code and tool-call prompts, the
+¹ In this cell the model's reasoning repeats its 2K-token prompt almost word for word (97% of the output), which
+the draft guesses easily, so it is not a typical speed. Meta's figures: batch size 1, DFlash2 with acceptance rates
+averaged from reasoning and agent benchmark traces, 8 tokens checked a step on the M5 Max (Muse Glimmer 1.5
+announcement); not a run on these prompts. On chat, code and tool-call prompts, the
 final answers, tool names and arguments match Hugging Face Transformers' greedy output word for word.
 
 ### Qwen and Inkling
