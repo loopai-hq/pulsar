@@ -1,7 +1,29 @@
 # Files changed from Splash
 
-Pulsar is built on [Splash](https://github.com/incoai/splash) 1.3.0 by Inco AI. This page lists every file that
-differs from Splash 1.3.0, as `git diff --name-status 1.3.0` against incoai/splash shows them.
+Pulsar is built on [Splash](https://github.com/incoai/splash) by Inco AI.
+
+## Prebuilt Pulsar 1.5.0 release (summary of changes over Pulsar 1.4.0)
+
+Pulsar 1.5.0 ships as a prebuilt macOS arm64 download (`pulsar-1.5.0-macos-arm64.tar.gz`) containing both the 1.5.0
+Apple10 (M5) engine and the 1.4.0 engine (selected by default on M3, M4 and M6 Macs unless forced, and on an M5 for
+Qwen3.8-Flash-Next, Qwen3.5-122B / Ornith-1.5-122B and Flint). Across the 1.5.0 engine tree (`3e40bf8b..d94df4cd`, 157 files total: 103 in `runtime/`, 38 in `dev/`, 7 in `install/`, 3 in `server/`,
+3 in `docs/`, plus `NOTICE`, `README.md` and `THIRD_PARTY_NOTICES`), Pulsar 1.5.0 changes or adds:
+
+- **Installer and launcher (`install/`, 7 modified):** `install/assembly.py`, `install/families.py`,
+  `install/launcher.py`, `install/local.py`, `install/models.py`, `install/paths.py`, `install/upstream.py` (including
+  Prexon's draft pin for Qwen4-35B-A3B and multi-engine routing).
+- **Server (`server/`, 3 modified):** `server/chat_templates.py`, `server/serve_options.py`, `server/server.py`.
+- **Engine runtime (`runtime/`, 88 modified, 15 added):** `runtime/main.mm`, `runtime/engine/` (`RuntimeResources.mm`,
+  `StreamedMemoryPlan.cpp`), `runtime/metal/` (added `Lab.hpp`, `LabTrace.hpp`, `kernels/common/{af4_k32,glimmer_logit,hyper_combine,hyper_low_rank,unroll}.h`, `kernels/decode/{gdn_fast,glimmer_chains,hyper_connection_combine_squares,hyper_connection_low_rank,hyper_connection_norm_mix,linear_af4_k32,moe_gguf_fast}.metal`; modified `kernels/decode/hyper_connection_low_up_mix.metal` and existing decode/shared kernels), `runtime/model/` (added `GlimmerDraftRankedIds.hpp`; modified `VerifyBudget.{cpp,hpp}`, `DFlashDraft.{cpp,hpp}`, `Qwen4ExpTarget.cpp`, `Runtime.cpp`, and peers), and `runtime/ops/` (including `KernelSelection.hpp` and `LinearGguf.cpp`).
+- **Dev, tests, engine docs and notices:** 38 files in `dev/` (29 modified, 9 added, including
+  `dev/tools/pulsar-package.sh`, `dev/tests/fixtures/chat_templates/glimmer.jinja`, and engine/installer/server tests),
+  `docs/internals.md`, `docs/models.md`, `docs/server.md`, `NOTICE`, `README.md` and `THIRD_PARTY_NOTICES`. Public
+  release docs in this repository also update `README.md`, `docs/BENCHMARKS.md`, `docs/CHANGED-FILES.md` and `NOTICE`.
+
+## Source checkout in this repository (Pulsar 1.1.4 against Splash 1.3.0)
+
+This repository's source checkout holds Pulsar 1.1.4, built on Splash 1.3.0. The list below shows every file in this
+checkout that differs from Splash 1.3.0 (`git diff --name-status 1.3.0` against incoai/splash).
 
 Each changed file says "Modified by Pulsar." in a comment at its top. Files marked † can't hold a comment
 (JSON test data), so this list is their notice.
@@ -126,7 +148,7 @@ Each changed file says "Modified by Pulsar." in a comment at its top. Files mark
 - `server/serve_options.py`
 - `server/server.py`
 
-## Added in Pulsar (28)
+## Added in Pulsar (44)
 
 - `.claude/skills/pulsar/SKILL.md`
 - `NOTICE`
@@ -147,6 +169,22 @@ Each changed file says "Modified by Pulsar." in a comment at its top. Files mark
 - `docs/media/lithos-edit.webp`
 - `docs/media/lithos-tip.mp4`
 - `docs/media/lithos-tip.webp`
+- `docs/media/moe-chat.mp4`
+- `docs/media/moe-chat.webp`
+- `docs/media/q38-app.mp4`
+- `docs/media/q38-app.webp`
+- `docs/media/q38-edit.mp4`
+- `docs/media/q38-edit.webp`
+- `docs/media/qwen4-app.mp4`
+- `docs/media/qwen4-app.webp`
+- `docs/media/qwen4-chat.mp4`
+- `docs/media/qwen4-chat.webp`
+- `docs/media/qwen4-edit.mp4`
+- `docs/media/qwen4-edit.webp`
+- `docs/media/qwen4-opencode-last.mp4`
+- `docs/media/qwen4-opencode-last.webp`
+- `docs/media/qwen4-opencode.mp4`
+- `docs/media/qwen4-opencode.webp`
 - `docs/media/speed-race.mp4`
 - `docs/media/speed-race.webp`
 - `install/package.sh`

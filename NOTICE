@@ -6,7 +6,8 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 Pulsar is built on Splash by Inco AI (https://github.com/incoai/splash),
 also licensed under the Apache License, Version 2.0. Thank you to the Splash
 team at Inco AI for the engine this work stands on. Files we changed from
-Splash say "Modified by Pulsar." Full list:
+Splash in this source tree say "Modified by Pulsar." Full list for this
+source tree and summary of prebuilt 1.5.0 changes:
 https://github.com/loopai-hq/pulsar/blob/main/docs/CHANGED-FILES.md
 
 If you redistribute Pulsar or a work derived from it, keep this NOTICE

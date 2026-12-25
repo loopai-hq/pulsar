@@ -1,7 +1,7 @@
 # Benchmarks
 
-We measured every number here on our own Macs. The tests use Qwen3.8-27B (4-bit), plus runs with Qwen4-35B-A3B,
-Qwen3.6-35B-A3B and Inkling 2 Mini.
+Unless otherwise credited, we measured these numbers on our own Macs. The tests use Qwen3.8-27B (4-bit), plus runs with Qwen4-35B-A3B,
+Muse Glimmer 1.5, Qwen3.6-35B-A3B and Inkling 2 Mini.
 
 ## How to read the numbers
 
@@ -15,10 +15,124 @@ Qwen3.6-35B-A3B and Inkling 2 Mini.
 
 Most M5 Max tests use the same 6 prompts. They cover chat, math, code, a code file, a long agent task and Portuguese.
 Some tables call the Portuguese prompt "multilingual". The Splash 1.3.0 tests add 4 more chat prompts and 2
-long-context prompts, 12 in all. Each test's fine print, such as seeds and builds, is in its "Details" fold. A 95%
+long-context prompts, 12 in all. Where available, a test's fine print, such as seeds and builds, is in its "Details" fold. A 95%
 confidence interval, written [low, high], is the range the true average falls in, with 95% confidence.
 
 ## M5 Max (40-core GPU, 128 GB)
+
+### Pulsar 1.5.0 vs Pulsar 1.4.0
+
+MacBook Pro with M5 Max (40 cores, 128 GB), 25 December 2026, engine build `src-3e1728ef`.
+Eight prompts of 128 to 16K tokens, up to 512 tokens an answer, run in the order old, new, new, old (at each width,
+each prompt ran eight times a version on Qwen4 and twice on the other models, so the others spread more).
+Each used its own verification-row and activation defaults, with `--max-cache-disk 0`, `--max-concurrent-requests` set
+to each run's highest width (8 for Qwen4, Glimmer and Qwen3.8; 4 for Qwen3.6 and Inkling; the shipped default is 4),
+and other apps open as on any Mac.
+
+**Qwen4-35B-A3B and Muse Glimmer 1.5**
+
+Total tokens a second across all active requests. Qwen4 in 1.5.0 uses the new draft model from Prexon.
+
+| Requests at once | Qwen4 1.4.0 | Qwen4 1.5.0 | Qwen4 speedup | Glimmer 1.4.0 | Glimmer 1.5.0 | Glimmer speedup |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 280 | 348 | 1.24× | 103 | 114 | 1.10× |
+| 2 | 390 | 485 | 1.24× | 142 | 178 | 1.25× |
+| 4 | 578 | 680 | 1.18× | 121 | 233 | 1.93× |
+| 8 | 716 | 838 | 1.17× | 137 | 280 | 2.05× |
+
+Differences under about 10% may be run-to-run spread.
+
+**One request at a time, by task**
+
+Total tokens divided by total decode time across the prompts of each kind (128 to 16K tokens for chat and code edit; 128 and 2K for coding agent).
+
+| Task | Qwen4 1.4.0 | Qwen4 1.5.0 | Glimmer 1.4.0 | Glimmer 1.5.0 |
+|---|---:|---:|---:|---:|
+| Chat | 247 | 297 | 79 | 91 |
+| Code edit | 331 | 411 | 99 | 115 |
+| Coding agent | 248 | 324 | 146 | 142 |
+
+Glimmer with one coding-agent request writes 142 tokens a second against 146 on 1.4.0 because the two versions wrote
+different answers to the 2K-token prompt: 1.5.0 took 12% less time a step there (38.9 against 44.1 ms), but kept 5.3
+tokens a step against 6.8. Differences under about 10% may be run-to-run spread.
+
+**Other models**
+
+Total tokens a second across active requests. Qwen3.6-35B-A3B and Inkling 2 Mini were timed at 1 and 4 requests.
+Qwen3.6-35B-A3B is about 8% faster (1.09× at 1 request and 1.08× at 4; steps are 7% to 8% faster in the same run).
+Qwen3.8-27B and Inkling 2 Mini are as fast as 1.4.0.
+
+| Model | Requests at once | 1.4.0 | 1.5.0 |
+|---|---:|---:|---:|
+| Qwen3.8-27B | 1 | 98 | 99 |
+| Qwen3.8-27B | 2 | 154 | 154 |
+| Qwen3.8-27B | 4 | 212 | 232 |
+| Qwen3.8-27B | 8 | 303 | 301 |
+| Qwen3.6-35B-A3B | 1 | 385 | 421 |
+| Qwen3.6-35B-A3B | 4 | 689 | 747 |
+| Inkling 2 Mini | 1 | 145 | 151 |
+| Inkling 2 Mini | 4 | 275 | 276 |
+
+Differences under about 10% may be run-to-run spread.
+
+#### Answers
+
+All five timed models passed the pinned answer and teacher-forced parity checks at every tested concurrency.
+
+On Qwen4-35B-A3B, we checked 107,663 places across replies to 81 new questions, with four requests running at once,
+where both versions picked on the same texts (one reply from each version per question). A full-precision reference
+rated 1,731 picks of 1.4.0 and 1,739 picks of 1.5.0 as clearly less likely (more than 1 nat), a ratio of 1.005 (95%
+range 0.952 to 1.061). On those 81 questions, checked at the same places, both versions found each set of replies
+equally hard (811 vs 816 on 1.4.0's texts; 920 vs 923 on 1.5.0's texts).
+
+In a separate free-reply run on 173 different Qwen4 questions (not part of the 81-question same-place check), 1.5.0
+wrote 1,839 such words out of 126,504 and 1.4.0 wrote 1,655 out of 127,139 (12% more per word).
+
+#### Other Macs
+
+M3, M4 and M6 Macs run 1.4.0's engine with the new Qwen4 draft. Nothing of 1.5.0 was timed on them. On an M5,
+Qwen3.8-Flash-Next, Qwen3.5-122B / Ornith-1.5-122B and Flint also run 1.4.0's engine.
+
+### Pulsar 1.4.0, Muse Glimmer 1.5
+
+Pulsar 1.4.0 with Meta's INT4 model and DFlash2 draft, 16 verification rows including the anchor (2026-12-19, the
+installed download, greedy, reasoning effort xhigh, one run per cell, tok/s from first token to done):
+
+| Context | Chat | Code edit | Agent with tools | Meta's published M5 Max figure |
+|---|---:|---:|---:|---:|
+| 128 tokens | 71.7 | 145.3 | 97.4 | 55.6 |
+| 2K | 120.9 | 151.0 | 348.3¹ | 50.0 |
+| 16K | 98.5 | 156.4 | 169.7 | 50.0 at 8K, 49.8 at 32K |
+
+¹ In this cell the model's reasoning repeats its 2K-token prompt almost word for word (97% of the output), which
+the draft guesses easily, so it is not a typical speed. Meta's figures: batch size 1, DFlash2 with acceptance rates
+averaged from reasoning and agent benchmark traces, 8 tokens checked a step on the M5 Max (Muse Glimmer 1.5
+announcement); not a run on these prompts. On chat, code and tool-call prompts, the
+final answers, tool names and arguments match Hugging Face Transformers' greedy output word for word.
+
+### Engine comparison summary (Qwen and Inkling, Pulsar 1.1.5 to 1.3.1)
+
+Summary across the M5 Max sessions below (2026-10-10 to 2026-12-05):
+
+| Model | Engine | Its tok/s | Pulsar's tok/s | Pulsar is |
+|---|---|---:|---:|---:|
+| Qwen4-35B-A3B, coding agent | Splash 1.7.6 | 299 | 333 | **1.11×** |
+| Qwen4-35B-A3B, chat | Splash 1.7.6 | 197 | 205 | **1.04×** |
+| Qwen4-35B-A3B, code | Splash 1.7.6 | 283 | 290 | **1.03×** |
+| Qwen3.8-27B | lithos-metal 0.1.2 | 81.6 | 115.2 | **1.42×** |
+| Qwen3.8-27B | Splash 1.3.0 | 86.5 | 98.6 | **1.13×** |
+| Qwen3.8-27B | MTPLX | 64.9 | 125.0 | **1.93×** |
+| Qwen3.8-27B | AX Engine | 38.3 | 123.2 | **3.22×** |
+| Qwen3.8-27B | MLX-LM | 31.4 | 129.5 | **4.12×** |
+| Qwen3.8-27B | llama.cpp | 27.5 | 122.3 | **4.45×** |
+| Inkling 2 Mini, code | MTPLX 2.13.1 | 81.9 | 104.3 | **1.27×** |
+
+Coding agent row: Pulsar 1.3.1 in the OpenCode session below (2026-12-05), each engine's mean tok/s per request, the
+geometric mean over the 5 requests. Qwen4 chat and code rows: Pulsar 1.3.0 against the same engine with Pulsar's
+changes off (Splash 1.7.6), step by step in one process, with identical tokens (2026-12-05). The other rows ran earlier
+Pulsar versions (1.1.5 to 1.2.0), each engine on its own prompts, so compare within a row; Splash 1.7.6, the engine
+Pulsar 1.3 is built on, writes code 1.39× as fast as Pulsar 1.2.2 on Qwen3.8-27B and 1.29× on Inkling 2 Mini
+(2026-12-04).
 
 ### Pulsar 1.3.1 vs Splash 1.7.6, Qwen4-35B-A3B in a coding agent
 
@@ -49,7 +163,22 @@ Both engines keep the model's own answers: the full model checks every guessed t
 
 ### Pulsar 1.3.1 vs Splash 1.7.6, Qwen4-35B-A3B, several requests at once
 
-Total tok/s with 1 to 8 requests at once on one server, the same M5 Max, 2026-12-05: Pulsar 1.3.1 from 18:53 to
+Total tok/s with Qwen4-35B-A3B, Pulsar 1.3.1 vs Splash 1.7.6:
+
+| | 1 at a time | 2 at once | 4 at once | 8 at once |
+|---|---:|---:|---:|---:|
+| Writing code | 283 vs 208 (**1.36×**) | 400 vs 307 (**1.30×**) | 516 vs 436 (**1.18×**) | 651 vs 575 (**1.13×**) |
+| Editing a pasted file | 370 vs 309 (**1.20×**) | | 602 vs 554 (**1.09×**) | |
+| Coding agent | 223 vs 213 (**1.05×**) | | | 437 vs 411 (**1.06×**) |
+
+Each engine as served with `--max-concurrent-requests 8` (the default is 4) and Qwen's defaults (temperature 1.0,
+top_p 0.95, top_k 20, thinking on), writing its own answers; total tok/s is all output tokens over all wall time, the
+median of 2 runs (coding agent 1 at a time: 1 run), the two engines in separate runs 15 minutes apart (2026-12-05). The
+code row in the 1.3.0 section below (1.03×) times both engines on identical tokens, so it shows the kernels alone; this
+table runs each engine as served, its own answers and drafting included: writing code one request at a time, Pulsar
+kept 3.64 tokens a step at 12.8 ms a step, Splash 3.46 at 16.5 ms.
+
+Full per-run breakdown, the same M5 Max, 2026-12-05: Pulsar 1.3.1 from 18:53 to
 18:59, then Splash 1.7.6 from 19:14 to 19:20, one engine at a time. Both served mlx-community/Qwen4-35B-A3B-4bit-text
 with the RadixArk/Qwen4-35B-A3B-Dflash2 draft, `--language-only` and `--max-concurrent-requests 8` (the default is 4,
 so 8 requests run at once), at Qwen's defaults (temperature 1.0, top_p 0.95, top_k 20, thinking on), each engine
@@ -108,7 +237,8 @@ token); each engine writes its own answer.
 | Edit a pasted 210-line Python file | 707.2, 697.6, 682.7 | 57.9, 56.3, 59.9 | **12.0×** |
 | Write a Python CLI todo app | 347.3, 382.2, 376.9 | 59.2, 69.6, 71.5 | **5.4×** |
 
-The README's Qwen4 videos replay one run of each engine.
+By medians (2026-12-05): **698 tok/s editing code** with Qwen4-35B-A3B: **12× MLX-LM** on the same prompt (58 tok/s),
+**5.4×** writing an app (377 vs 70 tok/s). The Qwen4 videos below replay one run of each engine.
 
 ### Pulsar 1.3.0 vs Splash 1.7.6, Qwen4-35B-A3B
 
@@ -123,7 +253,8 @@ RadixArk/Qwen4-35B-A3B-Dflash2 draft, greedy, a chat prompt and a code prompt.
 | Chat | 15.40 | 14.75 | 3.04 | 197 | 205 | **1.04×** |
 | Code | 12.98 | 12.66 | 3.67 | 283 | 290 | **1.03×** |
 
-Step times are medians; tok/s is all tokens over all step time. GPU time saved a step (mean, 95% confidence
+Step times are medians; tok/s is all tokens over all step time. On Qwen4-35B-A3B, 1.3.0's four kernel changes take
+4.2% off each step in chat and 2.5% in code with the same tokens. GPU time saved a step (mean, 95% confidence
 interval): chat 0.55 ms [0.53, 0.57], code 0.32 ms [0.30, 0.34]. Measured inside the engine, without the server,
 while the Mac also ran other work during the chat prompt. An earlier run on a quieter Mac (02:52 to 03:02, with a
 fifth change that 1.3.0 leaves off by default) read 219 → 227 tok/s in chat and 285 → 294 writing code.
@@ -442,7 +573,7 @@ Per prompt, in tok/s (Pulsar 1.1.5 / the other engine, mean of 2 seeds):
 
 ### Sampled answers: Pulsar 1.1.0 vs Splash 1.3.0 and Pulsar 1.0.0, 12 prompts
 
-Pulsar 1.1.0 is this release, built on Splash 1.3.0. All three servers ran at the same time, taking turns on each
+Pulsar 1.1.0 (historical release, built on Splash 1.3.0). All three servers ran at the same time, taking turns on each
 prompt.
 
 | Engine | tok/s | |
@@ -618,7 +749,21 @@ Per prompt, in tok/s (Pulsar 1.1.0 / Splash 1.3.0, mean of 2 seeds):
 
 ### Demo videos
 
-The two lithos-metal videos at the top of the README show Pulsar 1.1.7 and lithos-metal 0.1.2, each server alone, 3
+Qwen4-35B-A3B videos (M5 Max, 40-core GPU, 2026-12-05; engines in a video ran in the same session, one at a time):
+
+- **Chat ([qwen4-chat.mp4](media/qwen4-chat.mp4)):** Pulsar 1.3.1, Splash 1.7.6 and MLX-LM 0.32.3.dev27 in a chat (unique flavor
+  combinations with grapes), one take each, greedy, each engine's own answer. Over the first 387 tokens (clip time and
+  decode rate): Pulsar 1.3.1 1.95 s (203 decode tok/s) · Splash 1.7.6 2.30 s (170 decode tok/s) · MLX-LM 0.32.3.dev27
+  7.01 s (59 decode tok/s).
+- **OpenCode ([qwen4-opencode.mp4](media/qwen4-opencode.mp4)):** Pulsar 1.3.1 and Splash 1.7.6 run turns 3 to 6 of a captured
+  OpenCode session (write 3 files, run the tests, run the tool, sum up), temperature 1 as OpenCode sends it. Each
+  engine writes its own answers, so the lengths differ: in this pass Pulsar writes 3,154 tokens in 7.50 s wall time,
+  Splash 3,489 in 9.51 s. Over all passes, Pulsar is 1.11× per request (95% 1.07–1.16×).
+- **Python CLI todo app ([qwen4-app.mp4](media/qwen4-app.mp4)):** Pulsar 1.3.0 and MLX-LM 0.32.3.dev27, greedy. Over the first
+  876 tokens of each engine's own answer (clip time and decode rate), Pulsar takes 2.35 s (376 decode tok/s), MLX-LM
+  12.75 s (69 decode tok/s).
+
+The two lithos-metal videos show Pulsar 1.1.7 and lithos-metal 0.1.2, each server alone, 3
 runs per prompt in ABBA order, greedy (2026-10-14, 05:14–05:32 IST, battery in High Power mode, thermal state nominal at
 each start). Tip calculator: 3,000 tokens, Pulsar 19.3 s (156.2 tok/s, the median run), lithos-metal 25.0 s (123.2
 tok/s). File edit: each engine's first run, Pulsar 1,894 tokens in 7.1 s (347 tok/s, peak 477), lithos-metal 1,884
@@ -919,9 +1064,9 @@ Per prompt, in tok/s:
 
 ### 24 GB M5 Pro with a 69K context
 
-We let the GPU use 20 GB with `sudo sysctl iogpu.wired_limit_mb=20480` (it resets on reboot). We ran Pulsar
-text-only (`SPLASH_TEXT_ONLY=1`), which skips the part of the model that reads images. We sent one greedy request per
-prompt.
+We let the GPU use 20 GB with `sudo sysctl iogpu.wired_limit_mb=20480` (it resets on reboot). We ran Pulsar 1.0.0
+text-only (`SPLASH_TEXT_ONLY=1`; current flag: `--language-only`), which skips the part of the model that reads images.
+We sent one greedy request per prompt.
 
 | Prompt | Pulsar tok/s |
 |---|---:|
@@ -981,36 +1126,38 @@ Conditions: on power, with Chrome, Safari and ChatGPT quit. The Mac stayed cool 
 
 </details>
 
-## How long a prompt can be
+## How long a prompt can be (Qwen3.8-27B, Pulsar 1.0.0, 2026-09)
 
 | Setup | Longest context |
 |---|---:|
 | The model itself | 262,144 tokens |
-| Our M5 Max server | 40,960 tokens |
+| Our M5 Max server (configured cap) | 40,960 tokens |
 | 24 GB Mac, GPU given 20 GB | 69,625 tokens |
 | 24 GB Mac, default settings | 8,185 tokens |
 
-On the M5 Max, we checked outputs for exactness up to 128K tokens.
+On the M5 Max, we checked Qwen3.8-27B outputs for exactness up to 128K tokens. Newer models (Qwen4-35B-A3B and Muse
+Glimmer 1.5) support up to 1,048,576 tokens where memory allows.
 
 ## Is the output exact?
 
 The small draft model only guesses. The full model checks every token before it keeps it.
 
-- Greedy answers are exactly what the full model writes on its own; sampled answers follow the full model's probabilities exactly.
-- Some of our early GPU code adds numbers in a different order than Splash. So rounding, and sometimes a word, can
-  differ from Splash. That code passed long-document retrieval tests from 2K to 128K tokens, and quality checks.
-- Every speed change after that gives byte-for-byte the same numbers as the code it replaced. This holds even when
-  many guesses are checked at once.
-- Neural Engine prefill is on by default since 1.1.0, as in Splash 1.3.0. At startup the engine times the GPU
-  against a GPU and Neural Engine split, and uses the split only where it is faster. The split reads long Qwen3.8-27B
-  prompts with part of each layer's FFN in 8-bit on the Neural Engine. Writing the answer stays on the GPU.
-  `SPLASH_ANE=0` runs prefill on the GPU alone.
+- Greedy answers match the full model on the same verification setup, and sampled answers follow the full model's
+  probabilities. Reordered floating-point sums or adaptive verification widths (such as `--verify-rows auto`) can
+  change tie-break rounding and wording between runs; pass `--verify-rows all` for a fixed verification width.
+- Some GPU kernels add numbers in a different order than Splash. So rounding, and occasionally a token, can differ
+  from Splash. Releases are checked with pinned visible answers and teacher-forced top-1 parity gates. Early releases
+  passed long-document retrieval tests from 2K to 128K tokens on Qwen3.8-27B.
+- Neural Engine prefill is on by default for Qwen3.8-27B since Pulsar 1.1.0, as in Splash 1.3.0. At startup the engine
+  times the GPU against a GPU and Neural Engine split, and uses the split only where it is faster. The split reads long
+  Qwen3.8-27B prompts with part of each layer's FFN in 8-bit on the Neural Engine. Writing the answer stays on the GPU.
+  `--disable-ane` (historically `SPLASH_ANE=0`) runs prefill on the GPU alone.
 
 <details>
-<summary>Check it yourself</summary>
+<summary>Check it yourself (Pulsar 1.1.4 source checkout)</summary>
 
-The model check runs the real model through prompt reading, answer writing, batching and cache restore. It compares each
-result with a reference path, and it takes 30 s on the GPU:
+In this repository's Pulsar 1.1.4 source checkout (built on Splash 1.3.0), the model check runs Qwen3.8-27B through
+prompt reading, answer writing, batching and cache restore, comparing each result with a reference path (~30 s on GPU):
 
 ```bash
 make -j12 BUILD=build build/engine-tests/model-runtime-oracle
