@@ -110,6 +110,28 @@ averaged from reasoning and agent benchmark traces, 8 tokens checked a step on t
 announcement); not a run on these prompts. On chat, code and tool-call prompts, the
 final answers, tool names and arguments match Hugging Face Transformers' greedy output word for word.
 
+### Pulsar 1.5.0 and Splash 1.9.2
+
+The same M5 Max (40 GPU cores, 128 GB), 25 December 2026, the same model files, each program with its default settings.
+Measured with Splash's own tool, `dev/benchmarks/speed.py` of 1.9.2: 16 coding prompts, greedy, up to 1,024 tokens an
+answer, and an 8K-token prompt to read. Averages of 2 to 4 starts, in tok/s. Two starts of one program differ by up to
+18%, most at 8 requests. For 2 and more requests the number counts all of them together, reading included.
+
+| | Qwen4, Pulsar | Qwen4, Splash | Glimmer, Pulsar | Glimmer, Splash |
+|---|---:|---:|---:|---:|
+| 1 request | **450** | 426 | **223** | 214 |
+| 2 requests | 546 | **580** | 194 | **217** |
+| 4 requests | 682 | **750** | 253 | **334** |
+| 8 requests | 787 | **967** | 256 | **404** |
+| Reading 8K tokens | 3,899 | **7,487** | 786 | **1,220** |
+
+Qwen4-35B-A3B in MLX 4-bit, thinking off, each program with its own draft model. Muse Glimmer 1.5 in Meta's INT4 files
+with Meta's INT4 draft for both, reasoning effort low. Splash rounds to 8 bits while it reads prompts, and with Glimmer
+also while it writes; Pulsar 1.5.0 calculates in 16 bits.
+
+The README's video is one chat answer with Qwen4 on 26 December 2026: Pulsar 257 tok/s, Splash 227, MLX-LM
+0.32.3.dev27 57 (the median of three runs each, first 400 tokens).
+
 ### Engine comparison summary (Qwen and Inkling, Pulsar 1.1.5 to 1.3.1)
 
 Summary across the M5 Max sessions below (2026-10-10 to 2026-12-05):

@@ -5,7 +5,7 @@
 Free, local, and works with OpenCode, Claude Code and Codex.</p>
 
 <p align="center"><a href="docs/media/qwen4-chat.mp4"><img src="docs/media/qwen4-chat.webp" width="720" alt="Pulsar, Splash and MLX-LM answering the same chat prompt with Qwen4-35B-A3B on an M5 Max"></a><br>
-<sub>Qwen4-35B-A3B on an M5 Max: Pulsar 203 tok/s, Splash 170, MLX-LM 59 (Pulsar 1.3.1, 2026-12-05)</sub></p>
+<sub>One chat with Qwen4-35B-A3B on an M5 Max: Pulsar 1.5.0 257 tok/s, Splash 1.9.2 227, MLX-LM 57 (2026-12-26)</sub></p>
 
 ## Install
 
