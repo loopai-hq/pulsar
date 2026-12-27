@@ -6,9 +6,18 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 Pulsar is built on Splash by Inco AI (https://github.com/incoai/splash),
 also licensed under the Apache License, Version 2.0. Thank you to the Splash
 team at Inco AI for the engine this work stands on. Files we changed from
-Splash in this source tree say "Modified by Pulsar." Full list for this
-source tree and summary of prebuilt 1.5.0 changes:
+Splash say "Modified by Pulsar." The lists for this source tree and for the
+prebuilt 1.6.0 download:
 https://github.com/loopai-hq/pulsar/blob/main/docs/CHANGED-FILES.md
+
+The small draft models Pulsar downloads are not part of it, and it uses them
+unchanged. Qwen4-35B-A3B's is Prexon's
+(https://huggingface.co/prexon-ai/Qwen4-35B-A3B-NVFP4-DFlash2), trained
+further from RadixArk's
+(https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2). Muse Glimmer 1.5's is
+Meta's (https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4-assistant).
+Those of the other models are Inco AI's (https://huggingface.co/incoai). All
+are licensed under the Apache License, Version 2.0.
 
 If you redistribute Pulsar or a work derived from it, keep this NOTICE
 file, as section 4(d) of the Apache License requires.

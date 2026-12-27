@@ -20,6 +20,121 @@ confidence interval, written [low, high], is the range the true average falls in
 
 ## M5 Max (40-core GPU, 128 GB)
 
+### Pulsar 1.6.0, Pulsar 1.5.0 and Splash 1.9.2
+
+MacBook Pro with M5 Max (40 cores, 128 GB), 26 and 27 December 2026, engine build `src-30b302cbaa82a7e86ff5eb8b5d4c7b827a30914e8f50812cf6e386f58a2e1f2e`. The same model files, each program with
+its default settings, `--max-concurrent-requests 8` (the default is 4) and no disk cache. Measured with Splash's own tool,
+`dev/benchmarks/speed.py` of 1.9.2: 16 coding prompts, greedy, up to 1,024 tokens an answer, and an 8K-token prompt to
+read. Averages of two starts each, in tok/s. For 2 and more requests the number counts all of them together, reading
+included.
+
+**Qwen4-35B-A3B**, MLX 4-bit, thinking off:
+
+| | Pulsar 1.5.0 | Pulsar 1.6.0 | Against 1.5.0 | Splash 1.9.2 |
+|---|---:|---:|---:|---:|
+| 1 request | 497 | 473 | 0.95× | 437 |
+| 2 requests | 569 | 614 | 1.08× | 589 |
+| 4 requests | 730 | 786 | 1.08× | 762 |
+| 8 requests | 831 | 999 | 1.20× | 935 |
+| Reading 8K tokens | 4,222 | 6,044 | 1.43× | 8,241 |
+
+**Muse Glimmer 1.5**, Meta's INT4 files with Meta's INT4 draft, reasoning effort low:
+
+| | Pulsar 1.5.0 | Pulsar 1.6.0 | Against 1.5.0 | Splash 1.9.2 |
+|---|---:|---:|---:|---:|
+| 1 request | 247 | 222 | 0.90× | 227 |
+| 2 requests | 216 | 230 | 1.07× | 231 |
+| 4 requests | 260 | 354 | 1.36× | 328 |
+| 8 requests | 258 | 407 | 1.58× | 424 |
+| Reading 8K tokens | 761 | 1,391 | 1.83× | 1,441 |
+
+**The other models**, Pulsar 1.5.0, Pulsar 1.6.0 and the ratio, averages of two starts each:
+
+| | Qwen3.8-27B | Qwen3.6-35B-A3B | Inkling 2 Mini |
+|---|---:|---:|---:|
+| 1 request | 234, 237, 1.01× | 703, 689, 0.98× | 183, 197, 1.08× |
+| 2 requests | 281, 300, 1.07× | 760, 807, 1.06× | 236, 254, 1.08× |
+| 4 requests | 357, 384, 1.08× | 915, 1,013, 1.11× | 312, 354, 1.13× |
+| 8 requests | 338, 383, 1.13× | 988, 1,106, 1.12× | 382, 458, 1.20× |
+| Reading 8K tokens | 1,279, 1,598, 1.25× | 7,281, 10,182, 1.40× | 2,056, 2,902, 1.41× |
+
+**Qwen4-35B-A3B by kind of text**
+
+130 texts, one at a time at temperature 0, up to 180 tokens an answer, in turns, 26 December 2026. The last two rows are
+four chats at once, two of them at temperature 0 and two at temperature 1. The numbers are tok/s of one answer:
+
+| Kind | Texts | 1.5.0, table on the SSD | 1.6.0, table on the SSD | 1.5.0, table in memory | 1.6.0, table in memory |
+|---|---:|---:|---:|---:|---:|
+| Chat | 81 | 277 | 284 | 302 | 288 |
+| Code | 18 | 306 | 310 | 325 | 317 |
+| Edits of a given text | 12 | 316 | 332 | 350 | 342 |
+| Tool calls | 19 | 386 | 396 | 397 | 393 |
+| Four chats at once, temperature 0, each | 24 | 141 | 158 | 154 | 160 |
+| Four chats at once, temperature 1, each | 24 | 144 | 153 | 154 | 155 |
+
+Qwen4 looks words up in a table of 11.5 GB on the SSD. After its start, 1.6.0 has macOS load the table into free memory,
+which 1.5.0 does not do. The columns name where the table was before the start:
+six starts of each version with none of it in memory, and two with all of it in memory.
+1.5.0 has it in memory only right after its very first start. At every later start it reads the table from the SSD.
+
+**Muse Glimmer 1.5 by kind of text**
+
+93 texts, one at a time at temperature 0, reasoning effort low, up to 180 tokens an answer, two starts of each version in turns,
+27 December 2026, tok/s:
+
+| Kind | Texts | 1.5.0 | 1.6.0 |
+|---|---:|---:|---:|
+| Chat | 59 | 92 | 96 |
+| Code | 12 | 97 | 99 |
+| Edits of a given text | 4 | 111 | 104 |
+| Tool calls | 18 | 181 | 174 |
+
+**Many different requests at once**
+
+Qwen4-35B-A3B with Pulsar 1.6.0 and `--max-concurrent-requests 64`, 27 December 2026: 128 different requests (32 chats, 34 code,
+29 edits, 33 tool calls), greedy, up to 440 tokens an answer, thinking off, averages of two starts. The total counts every token
+written, over the whole time, reading and waiting included:
+
+| Requests at once | Tok/s in total | Tok/s of one answer | First token |
+|---|---:|---:|---:|
+| 16 | 689 | 68 | 0.15 s |
+| 32 | 769 | 41 | 0.26 s |
+| 64 | 822 | 23 | 0.92 s |
+
+**With the memory of a 24 GB Mac**
+
+Qwen4-35B-A3B with Pulsar 1.6.0 on the same M5 Max, but with `--max-memory 16G`, about what macOS gives the GPU on a 24 GB Mac.
+The parts that do not fit are read from the SSD, and the context is 65,521 tokens. One start, 27 December 2026, the same coding
+prompts: 302 tok/s with 1 request, 379, 465 and 475 in total with 2, 4 and 8. A Mac with 24 GB has a smaller GPU than an M5 Max.
+
+#### Qwen4's guessing model: Prexon's against Inco's
+
+Pulsar downloads Prexon's draft model for Qwen4-35B-A3B, Splash downloads Inco's. Both on the engine of Splash 1.9.2 with
+the same settings, in turns, on 104 texts at 1, 2, 4 and 8 requests at once (26 December 2026). The number is the speed of
+a request with Prexon's against Inco's, and its standard error:
+
+| Kind | Texts | Prexon's against Inco's |
+|---|---:|---:|
+| Chat | 41 | 1.01× ± 0.01 |
+| Code | 18 | 1.04× ± 0.01 |
+| Edits of a given text | 12 | 1.05× ± 0.02 |
+| Tool calls | 33 | 1.12× ± 0.02 |
+| All | 104 | **1.06× ± 0.01** |
+
+#### 16 or 8 bits while Qwen4 reads
+
+Pulsar calculates in 16 bits with Qwen4-35B-A3B, as its earlier versions did. Splash rounds parts of long prompts to 8
+bits, which `--activations auto` does in Pulsar too.
+
+| | Reads 8K tokens at | Distance to 16 bits everywhere |
+|---|---:|---:|
+| Pulsar's default | 5,389 tok/s | 0.0113 |
+| `--activations auto` | 7,487 tok/s | 0.0149 |
+| The same 16-bit sums added in another order | | 0.0126 |
+
+The distance is the mean difference (KL, in nats) of the chances for the next token, at 15,408 places behind texts of 2K
+to 32K tokens. The last row is the size of ordinary rounding.
+
 ### Pulsar 1.5.0 vs Pulsar 1.4.0
 
 MacBook Pro with M5 Max (40 cores, 128 GB), 25 December 2026, engine build `src-3e1728ef`.

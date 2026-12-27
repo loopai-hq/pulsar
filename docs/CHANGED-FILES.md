@@ -2,23 +2,149 @@
 
 Pulsar is built on [Splash](https://github.com/incoai/splash) by Inco AI.
 
-## Prebuilt Pulsar 1.5.0 release (summary of changes over Pulsar 1.4.0)
+## Prebuilt Pulsar 1.6.0 release (built on Splash 1.9.2)
 
-Pulsar 1.5.0 ships as a prebuilt macOS arm64 download (`pulsar-1.5.0-macos-arm64.tar.gz`) containing both the 1.5.0
-Apple10 (M5) engine and the 1.4.0 engine (selected by default on M3, M4 and M6 Macs unless forced, and on an M5 for
-Qwen3.8-Flash-Next, Qwen3.5-122B / Ornith-1.5-122B and Flint). Across the 1.5.0 engine tree (`3e40bf8b..d94df4cd`, 157 files total: 103 in `runtime/`, 38 in `dev/`, 7 in `install/`, 3 in `server/`,
-3 in `docs/`, plus `NOTICE`, `README.md` and `THIRD_PARTY_NOTICES`), Pulsar 1.5.0 changes or adds:
+Pulsar 1.6.0 is a prebuilt macOS arm64 download (`pulsar-1.6.0-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
+121 files: 109 changed, 12 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
 
-- **Installer and launcher (`install/`, 7 modified):** `install/assembly.py`, `install/families.py`,
-  `install/launcher.py`, `install/local.py`, `install/models.py`, `install/paths.py`, `install/upstream.py` (including
-  Prexon's draft pin for Qwen4-35B-A3B and multi-engine routing).
-- **Server (`server/`, 3 modified):** `server/chat_templates.py`, `server/serve_options.py`, `server/server.py`.
-- **Engine runtime (`runtime/`, 88 modified, 15 added):** `runtime/main.mm`, `runtime/engine/` (`RuntimeResources.mm`,
-  `StreamedMemoryPlan.cpp`), `runtime/metal/` (added `Lab.hpp`, `LabTrace.hpp`, `kernels/common/{af4_k32,glimmer_logit,hyper_combine,hyper_low_rank,unroll}.h`, `kernels/decode/{gdn_fast,glimmer_chains,hyper_connection_combine_squares,hyper_connection_low_rank,hyper_connection_norm_mix,linear_af4_k32,moe_gguf_fast}.metal`; modified `kernels/decode/hyper_connection_low_up_mix.metal` and existing decode/shared kernels), `runtime/model/` (added `GlimmerDraftRankedIds.hpp`; modified `VerifyBudget.{cpp,hpp}`, `DFlashDraft.{cpp,hpp}`, `Qwen4ExpTarget.cpp`, `Runtime.cpp`, and peers), and `runtime/ops/` (including `KernelSelection.hpp` and `LinearGguf.cpp`).
-- **Dev, tests, engine docs and notices:** 38 files in `dev/` (29 modified, 9 added, including
-  `dev/tools/pulsar-package.sh`, `dev/tests/fixtures/chat_templates/glimmer.jinja`, and engine/installer/server tests),
-  `docs/internals.md`, `docs/models.md`, `docs/server.md`, `NOTICE`, `README.md` and `THIRD_PARTY_NOTICES`. Public
-  release docs in this repository also update `README.md`, `docs/BENCHMARKS.md`, `docs/CHANGED-FILES.md` and `NOTICE`.
+**The engine (`runtime/`)**
+
+- `runtime/engine/AneFfnStartup.cpp`
+- `runtime/engine/Bootstrap.hpp`
+- `runtime/engine/NativeArguments.cpp`
+- `runtime/engine/RuntimeResources.hpp`
+- `runtime/engine/RuntimeResources.mm`
+- `runtime/main.mm`
+- `runtime/metal/abi/MoE.h`
+- `runtime/metal/abi/Sampling.h`
+- `runtime/metal/kernels/decode/linear_gguf_matrix_int8_ahead.metal` (added)
+- `runtime/metal/kernels/decode/moe_route_once.metal` (added)
+- `runtime/metal/kernels/decode/sampling.metal`
+- `runtime/model/DraftRefusals.cpp` (added)
+- `runtime/model/DraftRefusals.hpp` (added)
+- `runtime/model/ModelDescriptor.hpp`
+- `runtime/model/ModelDescriptor.mm`
+- `runtime/model/ModelFactory.cpp`
+- `runtime/model/ModelFactory.hpp`
+- `runtime/model/MuseGlimmer.cpp`
+- `runtime/model/MuseGlimmer.hpp`
+- `runtime/model/Qwen4Exp.hpp`
+- `runtime/model/Qwen4ExpTarget.cpp`
+- `runtime/model/QwenHybridLayout.hpp`
+- `runtime/model/Runtime.cpp`
+- `runtime/model/RuntimeArenas.cpp`
+- `runtime/model/RuntimeArenas.hpp`
+- `runtime/model/RuntimeInstrumentation.hpp`
+- `runtime/model/SafetensorsTarget.cpp`
+- `runtime/model/SparseRowStore.cpp`
+- `runtime/model/SparseRowStore.hpp`
+- `runtime/model/StepCosts.cpp`
+- `runtime/model/StepCosts.hpp`
+- `runtime/model/TableFill.cpp` (added)
+- `runtime/model/TableFill.hpp` (added)
+- `runtime/model/WeightSource.cpp`
+- `runtime/model/WeightSource.hpp`
+- `runtime/ops/AneFfnCalibration.cpp`
+- `runtime/ops/DraftSelector.cpp`
+- `runtime/ops/DraftSelector.hpp`
+- `runtime/ops/ExecutionPlans.cpp`
+- `runtime/ops/ExecutionPlans.hpp`
+- `runtime/ops/KernelCalibration.hpp`
+- `runtime/ops/KernelSelection.cpp`
+- `runtime/ops/KernelSelection.hpp`
+- `runtime/ops/Linear.cpp`
+- `runtime/ops/Linear.hpp`
+- `runtime/ops/LinearGguf.cpp`
+- `runtime/ops/MoE.cpp`
+- `runtime/ops/MoE.hpp`
+- `runtime/ops/Weights.hpp`
+
+**The installer and launcher (`install/`)**
+
+- `install/assembly.py`
+- `install/clients.py`
+- `install/completions/models`
+- `install/families.py`
+- `install/hub.py`
+- `install/launcher.py`
+- `install/local.py`
+- `install/models.py`
+- `install/paths.py`
+- `install/upstream.py`
+
+**The server (`server/`)**
+
+- `server/serve_options.py`
+- `server/server.py`
+
+**The engine's own docs (`docs/`)**
+
+- `docs/api.md`
+- `docs/internals.md`
+- `docs/models.md`
+- `docs/performance.md`
+- `docs/server.md`
+
+**Tests, benchmarks and build tools (`dev/`)**
+
+- `dev/benchmarks/backend_benchmark.mm`
+- `dev/benchmarks/decode_profile.mm`
+- `dev/benchmarks/draft_selector_sweep.mm`
+- `dev/benchmarks/teacher_logits.mm`
+- `dev/native.mk`
+- `dev/tests/engine/CachedPages.hpp` (added)
+- `dev/tests/engine/ane_ffn_startup_test.cpp`
+- `dev/tests/engine/dflash_batch_control_metal_test.mm`
+- `dev/tests/engine/draft_head_metal_test.mm`
+- `dev/tests/engine/draft_refusals_test.cpp` (added)
+- `dev/tests/engine/draft_selector_metal_test.mm`
+- `dev/tests/engine/execution_plans_test.cc`
+- `dev/tests/engine/family_values_golden.txt`
+- `dev/tests/engine/family_values_test.cpp`
+- `dev/tests/engine/gguf_moe_test.mm`
+- `dev/tests/engine/gguf_projection_test.mm`
+- `dev/tests/engine/kernel_selection_golden.txt`
+- `dev/tests/engine/kernel_selection_test.cc`
+- `dev/tests/engine/linear_plan_test.mm`
+- `dev/tests/engine/model_execution_plan_test.cpp`
+- `dev/tests/engine/model_loading_test.cpp`
+- `dev/tests/engine/model_runtime_oracle_test.mm`
+- `dev/tests/engine/muse_glimmer_target_test.mm`
+- `dev/tests/engine/native_arguments_test.cpp`
+- `dev/tests/engine/native_command_golden.txt`
+- `dev/tests/engine/operator_workspace_test.cc`
+- `dev/tests/engine/runtime_resources_test.mm`
+- `dev/tests/engine/sparse_row_store_test.cpp`
+- `dev/tests/engine/table_fill_test.cpp` (added)
+- `dev/tests/engine/target_sampling_metal_test.mm`
+- `dev/tests/engine/verify_budget_test.cpp`
+- `dev/tests/engine/weight_source_test.cpp`
+- `dev/tests/install/test_clients.py`
+- `dev/tests/install/test_completion.py`
+- `dev/tests/install/test_families.py`
+- `dev/tests/install/test_gguf_metadata.py`
+- `dev/tests/install/test_launcher.py`
+- `dev/tests/install/test_launcher_local.py`
+- `dev/tests/install/test_local.py`
+- `dev/tests/install/test_models.py`
+- `dev/tests/install/test_paths.py`
+- `dev/tests/install/test_upstream.py`
+- `dev/tests/installer_fixtures.py`
+- `dev/tests/server/test_server_main.py`
+- `dev/tests/server/test_thinking_key.py`
+- `dev/tests/server_fixtures.py`
+- `dev/tests/tools/test_makefile.py`
+- `dev/tests/tools/test_package.py`
+- `dev/tests/tools/test_pulsar_package.py` (added)
+- `dev/tools/package.py`
+- `dev/tools/pulsar_package.py` (added)
+
+**At the top of the source**
+
+- `Makefile`
+- `NOTICE` (added)
+- `README.md`
+- `THIRD_PARTY_NOTICES`
 
 ## Source checkout in this repository (Pulsar 1.1.4 against Splash 1.3.0)
 
