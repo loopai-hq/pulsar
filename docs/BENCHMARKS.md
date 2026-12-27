@@ -38,6 +38,11 @@ included.
 | 8 requests | 831 | 999 | 1.20× | 935 |
 | Reading 8K tokens | 4,222 | 6,044 | 1.43× | 8,241 |
 
+With 8 requests at once we ran the same test three more times on 27 December, while other programs were busy on the Mac: 866, 877, 890
+tok/s with Pulsar 1.6.0, 907, 925, 872 with Splash 1.9.2 and 742, 705, 621 with Pulsar 1.5.0. Every run asks the prompts behind
+a tag of its own, so the answers differ, and with them how many guesses fit. Averages of all five runs: 926 for Pulsar 1.6.0, 915
+for Splash 1.9.2, which is about level, and 746 for Pulsar 1.5.0.
+
 **Muse Glimmer 1.5**, Meta's INT4 files with Meta's INT4 draft, reasoning effort low:
 
 | | Pulsar 1.5.0 | Pulsar 1.6.0 | Against 1.5.0 | Splash 1.9.2 |

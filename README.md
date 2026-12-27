@@ -2,7 +2,7 @@
 <h1 align="center">Pulsar</h1>
 
 <p align="center"><b>Run Qwen and Muse Glimmer on your Mac, fast.</b><br>
-Close to 1,000 tok/s in total with 8 coding tasks at once (Qwen4 on a MacBook Pro with M5 Max).<br>
+Up to 1,000 tok/s in total with 8 coding tasks at once (Qwen4 on a MacBook Pro with M5 Max).<br>
 Free, local, and works with OpenCode, Claude Code and Codex.</p>
 
 <p align="center"><a href="docs/media/qwen4-chat.mp4"><img src="docs/media/qwen4-chat.webp" width="720" alt="Pulsar, Splash and MLX-LM answering the same chat prompt with Qwen4-35B-A3B on an M5 Max"></a><br>
@@ -65,8 +65,8 @@ once; for more, add `--max-concurrent-requests 8`. Every test and setting: [docs
 **One chat at a time:** 1.6.0 writes as fast as 1.5.0 or a little faster, 284 tok/s against 277 with Qwen4 and 96 against 92
 with Muse Glimmer. Code, edits and tool calls: [by kind of text](docs/BENCHMARKS.md#pulsar-160-pulsar-150-and-splash-192).
 
-**Many requests at once:** Qwen4 writes close to 1,000 tok/s in total with 8 coding tasks at once, and 822 tok/s with 64
-different requests at once (`--max-concurrent-requests 64`; chat, code, edits and tool calls mixed).
+**Many requests at once:** with 8 coding tasks at once, Qwen4 wrote 866 to 1,007 tok/s in total over five runs, 926 on average.
+With 64 different requests at once it writes 822 tok/s (`--max-concurrent-requests 64`; chat, code, edits and tool calls mixed).
 
 **One engine for every Mac from M3 on.** M3, M4, M5 and M6 Macs all run the new one. We test on an M5 Max.
 
