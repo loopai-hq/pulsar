@@ -1,9 +1,9 @@
 # Switches
 
-Pulsar 1.6.0 stands on Splash 1.9.2 and has no switches of its own. The defaults are the tuned settings.
+Pulsar 1.6.1 stands on Splash 1.9.2 and has no switches of its own. The defaults are the tuned settings.
 
 The four switches of Pulsar 1.3.0 to 1.5.0 (`SPLASH_Q4_FOLD`, `SPLASH_GDN_PARTS`, `SPLASH_COOP_RHS_MOE` and
-`SPLASH_STAGED_NORM_WIDE`) belong to the engine of those versions. 1.6.0 ignores them.
+`SPLASH_STAGED_NORM_WIDE`) belong to the engine of those versions. 1.6 ignores them.
 
 These options of `./pulsar serve` change speed or exactness:
 

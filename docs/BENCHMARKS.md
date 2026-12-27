@@ -22,6 +22,10 @@ confidence interval, written [low, high], is the range the true average falls in
 
 ### Pulsar 1.6.0, Pulsar 1.5.0 and Splash 1.9.2
 
+Pulsar 1.6.1 is the same engine, with its GPU code built by another version of Apple's compiler. Both versions ran in turns on 27 December
+2026, 48 texts at 1, 2, 4 and 8 requests at once. Against 1.6.0, Qwen4-35B-A3B writes 1.03, 1.03, 1.02 and 1.00× as fast and reads 8K tokens
+1.00× as fast, each within 1 to 3%. Muse Glimmer 1.5 writes 0.99, 0.99, 0.98 and 1.00× as fast and reads 1.10× as fast.
+
 MacBook Pro with M5 Max (40 cores, 128 GB), 26 and 27 December 2026, engine build `src-30b302cbaa82a7e86ff5eb8b5d4c7b827a30914e8f50812cf6e386f58a2e1f2e`. The same model files, each program with
 its default settings, `--max-concurrent-requests 8` (the default is 4) and no disk cache. Measured with Splash's own tool,
 `dev/benchmarks/speed.py` of 1.9.2: 16 coding prompts, greedy, up to 1,024 tokens an answer, and an 8K-token prompt to

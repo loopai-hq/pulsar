@@ -2,10 +2,10 @@
 
 Pulsar is built on [Splash](https://github.com/incoai/splash) by Inco AI.
 
-## Prebuilt Pulsar 1.6.0 release (built on Splash 1.9.2)
+## Prebuilt Pulsar 1.6.1 release (built on Splash 1.9.2)
 
-Pulsar 1.6.0 is a prebuilt macOS arm64 download (`pulsar-1.6.0-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
-121 files: 109 changed, 12 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
+Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
+123 files: 111 changed, 12 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
 
 **The engine (`runtime/`)**
 
@@ -79,6 +79,7 @@ Pulsar 1.6.0 is a prebuilt macOS arm64 download (`pulsar-1.6.0-macos-arm64.tar.g
 
 **The engine's own docs (`docs/`)**
 
+- `docs/README.md`
 - `docs/api.md`
 - `docs/internals.md`
 - `docs/models.md`
@@ -133,6 +134,7 @@ Pulsar 1.6.0 is a prebuilt macOS arm64 download (`pulsar-1.6.0-macos-arm64.tar.g
 - `dev/tests/server/test_server_main.py`
 - `dev/tests/server/test_thinking_key.py`
 - `dev/tests/server_fixtures.py`
+- `dev/tests/tools/test_build_identity.py`
 - `dev/tests/tools/test_makefile.py`
 - `dev/tests/tools/test_package.py`
 - `dev/tests/tools/test_pulsar_package.py` (added)

@@ -1,6 +1,6 @@
 # What we built
 
-Pulsar 1.6.0 is [Splash](https://github.com/incoai/splash) 1.9.2 by Inco AI with the changes below. Its GPU code is
+Pulsar 1.6.1 is [Splash](https://github.com/incoai/splash) 1.9.2 by Inco AI with the changes below. Its GPU code is
 Splash's, plus two GPU jobs of ours (points 4 and 5) and an addition to the job that picks the tokens (point 6). The full
 list of files is in [CHANGED-FILES.md](CHANGED-FILES.md).
 
@@ -52,4 +52,4 @@ Speed is in tok/s: tokens written per second.
 
 Pulsar 1.3.0 to 1.5.0 stood on Splash 1.7.6 and had GPU changes of their own
 ([WHATS-INSIDE.md at v1.5.0](https://github.com/loopai-hq/pulsar/blob/v1.5.0/docs/WHATS-INSIDE.md)). Splash 1.9.2 reads
-prompts and answers several requests at once faster than they did, so 1.6.0 starts from it.
+prompts and answers several requests at once faster than they did, so 1.6.0 and 1.6.1 start from it.

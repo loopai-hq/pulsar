@@ -10,11 +10,11 @@ Free, local, and works with OpenCode, Claude Code and Codex.</p>
 
 ## Install
 
-1. Download `pulsar-1.6.0-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest).
+1. Download `pulsar-1.6.1-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest).
 2. Unpack it into a new folder and start a model:
 
    ```bash
-   mkdir pulsar-1.6.0 && tar -xzf pulsar-1.6.0-macos-arm64.tar.gz -C pulsar-1.6.0 && cd pulsar-1.6.0/pulsar
+   mkdir pulsar-1.6.1 && tar -xzf pulsar-1.6.1-macos-arm64.tar.gz -C pulsar-1.6.1 && cd pulsar-1.6.1/pulsar
    ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
    ```
 
@@ -58,7 +58,7 @@ MacBook Pro, M5 Max with 40 GPU cores, 128 GB.
 | 8 requests | 999 | 1.20× | 407 | 1.58× |
 | Reading a long prompt | 6,044 | 1.43× | 1,391 | 1.83× |
 
-Measured on 26 and 27 December 2026 with 16 coding prompts and an 8K-token prompt to read. For 2 and more requests the number counts all of
+Measured with 1.6.0 on 26 and 27 December 2026 with 16 coding prompts and an 8K-token prompt to read. For 2 and more requests the number counts all of
 them together. An app usually sends one request at a time, a coding agent with helpers sends several. Pulsar runs 4 at
 once; for more, add `--max-concurrent-requests 8`. Every test and setting: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
