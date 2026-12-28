@@ -2,10 +2,10 @@
 
 Pulsar is built on [Splash](https://github.com/incoai/splash) by Inco AI.
 
-## Prebuilt Pulsar 1.6.1 release (built on Splash 1.9.2)
+## Prebuilt Pulsar 1.6.2 release (built on Splash 1.9.2)
 
-Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
-123 files: 111 changed, 12 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
+Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
+134 files: 121 changed, 13 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
 
 **The engine (`runtime/`)**
 
@@ -14,6 +14,7 @@ Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.g
 - `runtime/engine/NativeArguments.cpp`
 - `runtime/engine/RuntimeResources.hpp`
 - `runtime/engine/RuntimeResources.mm`
+- `runtime/engine/Status.cpp`
 - `runtime/main.mm`
 - `runtime/metal/abi/MoE.h`
 - `runtime/metal/abi/Sampling.h`
@@ -22,6 +23,8 @@ Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.g
 - `runtime/metal/kernels/decode/sampling.metal`
 - `runtime/model/DraftRefusals.cpp` (added)
 - `runtime/model/DraftRefusals.hpp` (added)
+- `runtime/model/ExpertStore.cpp`
+- `runtime/model/GgufTarget.cpp`
 - `runtime/model/ModelDescriptor.hpp`
 - `runtime/model/ModelDescriptor.mm`
 - `runtime/model/ModelFactory.cpp`
@@ -74,8 +77,14 @@ Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.g
 
 **The server (`server/`)**
 
+- `server/backend.py`
+- `server/dialects/anthropic.py`
 - `server/serve_options.py`
 - `server/server.py`
+
+**Splash's Mac app, which the download does not hold (`app/`)**
+
+- `app/Sources/Splash/Preferences.swift`
 
 **The engine's own docs (`docs/`)**
 
@@ -106,6 +115,7 @@ Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.g
 - `dev/tests/engine/gguf_projection_test.mm`
 - `dev/tests/engine/kernel_selection_golden.txt`
 - `dev/tests/engine/kernel_selection_test.cc`
+- `dev/tests/engine/kv_page_tier_test.mm`
 - `dev/tests/engine/linear_plan_test.mm`
 - `dev/tests/engine/model_execution_plan_test.cpp`
 - `dev/tests/engine/model_loading_test.cpp`
@@ -115,6 +125,7 @@ Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.g
 - `dev/tests/engine/native_command_golden.txt`
 - `dev/tests/engine/operator_workspace_test.cc`
 - `dev/tests/engine/runtime_resources_test.mm`
+- `dev/tests/engine/runtime_status_test.cpp`
 - `dev/tests/engine/sparse_row_store_test.cpp`
 - `dev/tests/engine/table_fill_test.cpp` (added)
 - `dev/tests/engine/target_sampling_metal_test.mm`
@@ -131,7 +142,10 @@ Pulsar 1.6.1 is a prebuilt macOS arm64 download (`pulsar-1.6.1-macos-arm64.tar.g
 - `dev/tests/install/test_paths.py`
 - `dev/tests/install/test_upstream.py`
 - `dev/tests/installer_fixtures.py`
+- `dev/tests/server/test_end_repeats.py` (added)
+- `dev/tests/server/test_serve_options.py`
 - `dev/tests/server/test_server_main.py`
+- `dev/tests/server/test_structured_tools.py`
 - `dev/tests/server/test_thinking_key.py`
 - `dev/tests/server_fixtures.py`
 - `dev/tests/tools/test_build_identity.py`

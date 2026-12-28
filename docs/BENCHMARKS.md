@@ -22,7 +22,7 @@ confidence interval, written [low, high], is the range the true average falls in
 
 ### Pulsar 1.6.0, Pulsar 1.5.0 and Splash 1.9.2
 
-Pulsar 1.6.1 is the same engine, with its GPU code built by another version of Apple's compiler. Both versions ran in turns on 27 December
+Pulsar 1.6.2 has 1.6.1's GPU code and the same speed settings; we did not time it again. Pulsar 1.6.1 is the same engine as 1.6.0, with its GPU code built by another version of Apple's compiler. Both versions ran in turns on 27 December
 2026, 48 texts at 1, 2, 4 and 8 requests at once. Against 1.6.0, Qwen4-35B-A3B writes 1.03, 1.03, 1.02 and 1.00× as fast and reads 8K tokens
 1.00× as fast, each within 1 to 3%. Muse Glimmer 1.5 writes 0.99, 0.99, 0.98 and 1.00× as fast and reads 1.10× as fast.
 

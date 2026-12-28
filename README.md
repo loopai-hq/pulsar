@@ -10,11 +10,11 @@ Free, local, and works with OpenCode, Claude Code and Codex.</p>
 
 ## Install
 
-1. Download `pulsar-1.6.1-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest).
+1. Download `pulsar-1.6.2-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest).
 2. Unpack it into a new folder and start a model:
 
    ```bash
-   mkdir pulsar-1.6.1 && tar -xzf pulsar-1.6.1-macos-arm64.tar.gz -C pulsar-1.6.1 && cd pulsar-1.6.1/pulsar
+   mkdir pulsar-1.6.2 && tar -xzf pulsar-1.6.2-macos-arm64.tar.gz -C pulsar-1.6.2 && cd pulsar-1.6.2/pulsar
    ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
    ```
 
@@ -94,8 +94,10 @@ Python is inside the download.
 - **24 GB Mac?** Start Qwen4-35B-A3B. Splash measured 57 to 72 tok/s with a 4-bit version of it on a 24 GB M6. For
   Qwen3.8-27B take the smaller `--model unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS`.
 - **Glimmer without images?** Add `--language-only`: 1.7 GB less to download.
+- **An answer that never ends?** Any model can fall into a loop. Pulsar ends an answer once its last 16,384 tokens are the
+  same passage over and over. `--end-repeats off` turns that off.
 - **Want the same answer every time?** Set `temperature` to 0, start with `--verify-rows all`, and send one request at a
-  time.
+  time. Only the first answer may differ, because the later ones take your prompt from the cache.
 - **First start slow?** Pulsar prepares its GPU code and measures your Mac, the first time and after an update.
 - **Inkling answers cut short?** It thinks first: set `max_tokens` to 2048 or more.
 
