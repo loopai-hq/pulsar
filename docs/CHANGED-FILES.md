@@ -2,29 +2,53 @@
 
 Pulsar is built on [Splash](https://github.com/incoai/splash) by Inco AI.
 
-## Prebuilt Pulsar 1.6.2 release (built on Splash 1.9.2)
+## Prebuilt Pulsar 1.6.3 release (built on Splash 1.9.2)
 
-Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
-134 files: 121 changed, 13 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
+Pulsar 1.6.3 is a prebuilt macOS arm64 download (`pulsar-1.6.3-macos-arm64.tar.gz`). Its source differs from Splash 1.9.2 in
+211 files: 192 changed, 19 added. What the changes do is in [WHATS-INSIDE.md](WHATS-INSIDE.md).
 
 **The engine (`runtime/`)**
 
 - `runtime/engine/AneFfnStartup.cpp`
 - `runtime/engine/Bootstrap.hpp`
+- `runtime/engine/Engine.cpp`
+- `runtime/engine/Engine.hpp`
+- `runtime/engine/EngineMemory.cpp`
+- `runtime/engine/MemoryGovernor.cpp`
+- `runtime/engine/MemoryGovernor.hpp`
 - `runtime/engine/NativeArguments.cpp`
+- `runtime/engine/NativeRuntime.cpp`
+- `runtime/engine/Protocol.cpp`
+- `runtime/engine/Protocol.hpp`
 - `runtime/engine/RuntimeResources.hpp`
 - `runtime/engine/RuntimeResources.mm`
 - `runtime/engine/Status.cpp`
+- `runtime/engine/Types.hpp`
 - `runtime/main.mm`
+- `runtime/metal/MetalBackend.hpp`
+- `runtime/metal/MetalBackend.mm`
+- `runtime/metal/abi/GDN.h`
 - `runtime/metal/abi/MoE.h`
 - `runtime/metal/abi/Sampling.h`
+- `runtime/metal/kernels/common/chunk_attention_tile.h`
+- `runtime/metal/kernels/common/chunk_softmax.h`
+- `runtime/metal/kernels/common/gdn_blocks.h`
+- `runtime/metal/kernels/common/gdn_decode.h`
+- `runtime/metal/kernels/common/gdn_primitives.h`
+- `runtime/metal/kernels/common/gdn_solve.h`
+- `runtime/metal/kernels/common/relative_attention_part.h`
 - `runtime/metal/kernels/decode/linear_gguf_matrix_int8_ahead.metal` (added)
 - `runtime/metal/kernels/decode/moe_route_once.metal` (added)
 - `runtime/metal/kernels/decode/sampling.metal`
+- `runtime/metal/kernels/prefill/gdn.metal`
+- `runtime/metal/kernels/prefill/gdn_blocks_alu.metal`
 - `runtime/model/DraftRefusals.cpp` (added)
 - `runtime/model/DraftRefusals.hpp` (added)
 - `runtime/model/ExpertStore.cpp`
 - `runtime/model/GgufTarget.cpp`
+- `runtime/model/LookupProposals.cpp`
+- `runtime/model/LookupProposals.hpp`
+- `runtime/model/Model.hpp`
 - `runtime/model/ModelDescriptor.hpp`
 - `runtime/model/ModelDescriptor.mm`
 - `runtime/model/ModelFactory.cpp`
@@ -34,7 +58,10 @@ Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.g
 - `runtime/model/Qwen4Exp.hpp`
 - `runtime/model/Qwen4ExpTarget.cpp`
 - `runtime/model/QwenHybridLayout.hpp`
+- `runtime/model/QwenTarget.cpp`
+- `runtime/model/QwenTarget.hpp`
 - `runtime/model/Runtime.cpp`
+- `runtime/model/Runtime.hpp`
 - `runtime/model/RuntimeArenas.cpp`
 - `runtime/model/RuntimeArenas.hpp`
 - `runtime/model/RuntimeInstrumentation.hpp`
@@ -45,13 +72,20 @@ Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.g
 - `runtime/model/StepCosts.hpp`
 - `runtime/model/TableFill.cpp` (added)
 - `runtime/model/TableFill.hpp` (added)
+- `runtime/model/TableScales.cpp` (added)
+- `runtime/model/TableScales.hpp` (added)
+- `runtime/model/TargetImages.hpp`
+- `runtime/model/Thinking.hpp`
 - `runtime/model/WeightSource.cpp`
 - `runtime/model/WeightSource.hpp`
+- `runtime/ops/AneFfn.cpp`
+- `runtime/ops/AneFfn.hpp`
 - `runtime/ops/AneFfnCalibration.cpp`
 - `runtime/ops/DraftSelector.cpp`
 - `runtime/ops/DraftSelector.hpp`
 - `runtime/ops/ExecutionPlans.cpp`
 - `runtime/ops/ExecutionPlans.hpp`
+- `runtime/ops/GDN.cpp`
 - `runtime/ops/KernelCalibration.hpp`
 - `runtime/ops/KernelSelection.cpp`
 - `runtime/ops/KernelSelection.hpp`
@@ -60,6 +94,8 @@ Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.g
 - `runtime/ops/LinearGguf.cpp`
 - `runtime/ops/MoE.cpp`
 - `runtime/ops/MoE.hpp`
+- `runtime/ops/Sampling.cpp`
+- `runtime/ops/Sampling.hpp`
 - `runtime/ops/Weights.hpp`
 
 **The installer and launcher (`install/`)**
@@ -78,9 +114,16 @@ Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.g
 **The server (`server/`)**
 
 - `server/backend.py`
+- `server/constraints.py`
 - `server/dialects/anthropic.py`
+- `server/frontend.py`
+- `server/images.py`
+- `server/lookup_copies.py` (added)
+- `server/output.py`
+- `server/protocol.py`
 - `server/serve_options.py`
 - `server/server.py`
+- `server/tool_schema.py`
 
 **Splash's Mac app, which the download does not hold (`app/`)**
 
@@ -102,33 +145,57 @@ Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.g
 - `dev/benchmarks/draft_selector_sweep.mm`
 - `dev/benchmarks/teacher_logits.mm`
 - `dev/native.mk`
+- `dev/tests/engine/BatchedLanes.hpp`
 - `dev/tests/engine/CachedPages.hpp` (added)
+- `dev/tests/engine/ProtocolPeer.cpp`
+- `dev/tests/engine/TestExecutor.hpp`
 - `dev/tests/engine/ane_ffn_startup_test.cpp`
 - `dev/tests/engine/dflash_batch_control_metal_test.mm`
+- `dev/tests/engine/draft_attention_metal_test.mm`
 - `dev/tests/engine/draft_head_metal_test.mm`
 - `dev/tests/engine/draft_refusals_test.cpp` (added)
 - `dev/tests/engine/draft_selector_metal_test.mm`
+- `dev/tests/engine/engine_commands_test.cpp`
+- `dev/tests/engine/engine_memory_rules_test.cpp`
+- `dev/tests/engine/engine_requests_test.cpp`
 - `dev/tests/engine/execution_plans_test.cc`
 - `dev/tests/engine/family_values_golden.txt`
 - `dev/tests/engine/family_values_test.cpp`
+- `dev/tests/engine/gdn_decode_metal_test.mm`
+- `dev/tests/engine/gdn_metal_test.mm`
+- `dev/tests/engine/gdn_publisher_metal_test.mm` (added)
 - `dev/tests/engine/gguf_moe_test.mm`
 - `dev/tests/engine/gguf_projection_test.mm`
 - `dev/tests/engine/kernel_selection_golden.txt`
 - `dev/tests/engine/kernel_selection_test.cc`
 - `dev/tests/engine/kv_page_tier_test.mm`
 - `dev/tests/engine/linear_plan_test.mm`
+- `dev/tests/engine/lookup_proposals_test.cpp`
+- `dev/tests/engine/metal_backend_test.mm`
 - `dev/tests/engine/model_execution_plan_test.cpp`
 - `dev/tests/engine/model_loading_test.cpp`
 - `dev/tests/engine/model_runtime_oracle_test.mm`
 - `dev/tests/engine/muse_glimmer_target_test.mm`
 - `dev/tests/engine/native_arguments_test.cpp`
 - `dev/tests/engine/native_command_golden.txt`
+- `dev/tests/engine/native_loop_weights_test.cpp`
+- `dev/tests/engine/native_loop_wire_test.cpp`
 - `dev/tests/engine/operator_workspace_test.cc`
+- `dev/tests/engine/paged_attention_plan_test.mm`
+- `dev/tests/engine/protocol_golden.txt`
+- `dev/tests/engine/protocol_test.cpp`
+- `dev/tests/engine/qwen_state_storage_test.mm`
+- `dev/tests/engine/relative_attention_metal_test.mm`
+- `dev/tests/engine/runtime_bootstrap_test.mm`
 - `dev/tests/engine/runtime_resources_test.mm`
 - `dev/tests/engine/runtime_status_test.cpp`
 - `dev/tests/engine/sparse_row_store_test.cpp`
+- `dev/tests/engine/status_golden.json`
+- `dev/tests/engine/status_variants_golden.jsonl`
 - `dev/tests/engine/table_fill_test.cpp` (added)
+- `dev/tests/engine/table_scales_test.cpp` (added)
 - `dev/tests/engine/target_sampling_metal_test.mm`
+- `dev/tests/engine/thinking_test.cpp`
 - `dev/tests/engine/verify_budget_test.cpp`
 - `dev/tests/engine/weight_source_test.cpp`
 - `dev/tests/install/test_clients.py`
@@ -142,16 +209,26 @@ Pulsar 1.6.2 is a prebuilt macOS arm64 download (`pulsar-1.6.2-macos-arm64.tar.g
 - `dev/tests/install/test_paths.py`
 - `dev/tests/install/test_upstream.py`
 - `dev/tests/installer_fixtures.py`
+- `dev/tests/native_peer.py`
+- `dev/tests/server/test_chat_formats.py`
+- `dev/tests/server/test_constraint_cache.py`
 - `dev/tests/server/test_end_repeats.py` (added)
+- `dev/tests/server/test_images.py`
+- `dev/tests/server/test_lookup_copies.py` (added)
+- `dev/tests/server/test_protocol_python.py`
+- `dev/tests/server/test_returned_calls.py`
+- `dev/tests/server/test_schema_fallback.py`
 - `dev/tests/server/test_serve_options.py`
 - `dev/tests/server/test_server_main.py`
 - `dev/tests/server/test_structured_tools.py`
 - `dev/tests/server/test_thinking_key.py`
+- `dev/tests/server/test_tool_call_reading.py`
 - `dev/tests/server_fixtures.py`
 - `dev/tests/tools/test_build_identity.py`
 - `dev/tests/tools/test_makefile.py`
 - `dev/tests/tools/test_package.py`
 - `dev/tests/tools/test_pulsar_package.py` (added)
+- `dev/tools/LoadOptions.hpp`
 - `dev/tools/package.py`
 - `dev/tools/pulsar_package.py` (added)
 

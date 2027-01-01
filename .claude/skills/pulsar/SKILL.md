@@ -17,11 +17,11 @@ don't know where it is, ask the user.
 
 ## 2. Install (once)
 
-Download `pulsar-1.6.2-macos-arm64.tar.gz` from https://github.com/loopai-hq/pulsar/releases/latest, then unpack it into
+Download `pulsar-1.6.3-macos-arm64.tar.gz` from https://github.com/loopai-hq/pulsar/releases/latest, then unpack it into
 a new folder of its own, never over an older version:
 
 ```bash
-mkdir pulsar-1.6.2 && tar -xzf pulsar-1.6.2-macos-arm64.tar.gz -C pulsar-1.6.2 && cd pulsar-1.6.2/pulsar
+mkdir pulsar-1.6.3 && tar -xzf pulsar-1.6.3-macos-arm64.tar.gz -C pulsar-1.6.3 && cd pulsar-1.6.3/pulsar
 ```
 
 If `./pulsar` says macOS quarantined the download, run the `xattr` command it prints. Each model downloads on its

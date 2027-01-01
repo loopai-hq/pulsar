@@ -1,7 +1,7 @@
 # What we built
 
-Pulsar 1.6.2 is [Splash](https://github.com/incoai/splash) 1.9.2 by Inco AI with the changes below. Its GPU code is
-Splash's, plus GPU jobs of ours (points 4 and 5) and changes to two jobs of Splash's that handle the guesses (point 6).
+Pulsar 1.6.3 is [Splash](https://github.com/incoai/splash) 1.9.2 by Inco AI with the changes below and with fixes from
+Splash 1.9.3, the linear attention of the Qwen models among them. Its GPU code is Splash's, plus GPU jobs of ours (points 4 and 5) and changes to two jobs of Splash's that handle the guesses (point 6).
 The full list of files is in [CHANGED-FILES.md](CHANGED-FILES.md).
 
 ## What Pulsar changes
@@ -29,7 +29,8 @@ The full list of files is in [CHANGED-FILES.md](CHANGED-FILES.md).
    more, Pulsar has macOS keep it in memory that nothing else uses, and gives the memory back when another program needs
    it. A first answer was 11 percent slower without it, and 2 percent slower with it, than the same answer once more.
 8. **A disturbed start is measured again.** At the start the engine times each size of step on your Mac and keeps the
-   times for the next start. If they do not fit together, because something else was running, Pulsar measures anew.
+   times for the next start. If one is much too slow beside that of a larger step, because something else was
+   running, Pulsar takes it once more and keeps the faster one.
 9. **Every guessing model is pinned to one version.** A new upload by its maker reaches you only with a new Pulsar.
 10. **Its own place on your Mac.** Models are in `~/Library/Application Support/Pulsar`. Splash and Pulsar can both be
    installed.

@@ -10,11 +10,11 @@ Free, local, and works with OpenCode, Claude Code and Codex.</p>
 
 ## Install
 
-1. Download `pulsar-1.6.2-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest).
+1. Download `pulsar-1.6.3-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest).
 2. Unpack it into a new folder and start a model:
 
    ```bash
-   mkdir pulsar-1.6.2 && tar -xzf pulsar-1.6.2-macos-arm64.tar.gz -C pulsar-1.6.2 && cd pulsar-1.6.2/pulsar
+   mkdir pulsar-1.6.3 && tar -xzf pulsar-1.6.3-macos-arm64.tar.gz -C pulsar-1.6.3 && cd pulsar-1.6.3/pulsar
    ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
    ```
 
