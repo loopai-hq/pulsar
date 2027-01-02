@@ -6,7 +6,7 @@ Up to 1,000 tok/s in total with 8 coding tasks at once (Qwen4 on a MacBook Pro w
 Free, local, and works with OpenCode, Claude Code and Codex.</p>
 
 <p align="center"><a href="docs/media/qwen4-eight.mp4"><img src="docs/media/qwen4-eight.webp" width="720" alt="Eight coding tasks at once with Qwen4-35B-A3B on one MacBook Pro, and a counter of all tokens a second"></a><br>
-<sub>8 coding tasks at once with Qwen4-35B-A3B on a MacBook Pro (M5 Max, 128 GB), in real time: 890 tok/s in total with Pulsar 1.6.0, 926 on average over five runs. 27 December 2026</sub></p>
+<sub>8 coding tasks at once with Qwen4-35B-A3B on a MacBook Pro (M5 Max, 128 GB), in real time: 1,000 tok/s in total with Pulsar 1.6.3, 1,004 on average over ten runs with a cooldown between groups. Two earlier tries without that cooldown are not counted. 2 January 2027</sub></p>
 
 ## Install
 
@@ -66,7 +66,7 @@ once; for more, add `--max-concurrent-requests 8`. Every test and setting: [docs
 with Muse Glimmer. Code, edits and tool calls: [by kind of text](docs/BENCHMARKS.md#pulsar-160-pulsar-150-and-splash-192).
 
 <p align="center"><a href="docs/media/qwen4-chat.mp4"><img src="docs/media/qwen4-chat.webp" width="720" alt="Pulsar, Splash and MLX-LM answering the same chat prompt with Qwen4-35B-A3B on an M5 Max"></a><br>
-<sub>One chat with Qwen4-35B-A3B on a MacBook Pro (M5 Max, 128 GB): Pulsar 1.6.0 241 tok/s, Splash 1.9.2 222, MLX-LM 56. 27 December 2026</sub></p>
+<sub>One chat with Qwen4-35B-A3B on a MacBook Pro (M5 Max, 128 GB): Pulsar 1.6.3 252 tok/s, Splash 1.9.3 250, MLX-LM 82, counted from the first word. 2 January 2027</sub></p>
 
 **Many requests at once:** with 8 coding tasks at once, Qwen4 wrote 866 to 1,007 tok/s in total over five runs, 926 on average.
 With 64 different requests at once it writes 822 tok/s (`--max-concurrent-requests 64`; chat, code, edits and tool calls mixed).
